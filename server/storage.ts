@@ -123,6 +123,7 @@ export interface IStorage {
   deleteUser(id: string): Promise<void>;
   
   getProducts(): Promise<Product[]>;
+  findProductDuplicates(input: { barcode?: string; name?: string; nameEn?: string }, excludeId?: number): Promise<{ field: "barcode" | "name" | "nameEn"; value: string }[]>;
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: number, product: Partial<InsertProduct>): Promise<Product>;
   deleteProduct(id: number): Promise<void>;
@@ -465,6 +466,41 @@ export class DatabaseStorage implements IStorage {
 
   async getProducts(): Promise<Product[]> {
     return await db.select().from(products);
+  }
+
+  async findProductDuplicates(
+    input: { barcode?: string; name?: string; nameEn?: string },
+    excludeId?: number,
+  ): Promise<{ field: "barcode" | "name" | "nameEn"; value: string }[]> {
+    const rows = await db.select({
+      id: products.id,
+      barcode: products.barcode,
+      name: products.name,
+      nameEn: products.nameEn,
+    }).from(products);
+    const conflicts: { field: "barcode" | "name" | "nameEn"; value: string }[] = [];
+    const barcode = String(input.barcode ?? "").trim();
+    const name = String(input.name ?? "").trim();
+    const nameEn = String(input.nameEn ?? "").trim();
+    for (const row of rows) {
+      if (excludeId != null && row.id === excludeId) continue;
+      if (barcode && String(row.barcode ?? "").trim().toLowerCase() === barcode.toLowerCase()) {
+        conflicts.push({ field: "barcode", value: barcode });
+      }
+      if (name && String(row.name ?? "").trim().toLowerCase() === name.toLowerCase()) {
+        conflicts.push({ field: "name", value: name });
+      }
+      if (nameEn && String(row.nameEn ?? "").trim().toLowerCase() === nameEn.toLowerCase()) {
+        conflicts.push({ field: "nameEn", value: nameEn });
+      }
+    }
+    // de-dupe by field
+    const seen = new Set<string>();
+    return conflicts.filter((c) => {
+      if (seen.has(c.field)) return false;
+      seen.add(c.field);
+      return true;
+    });
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {

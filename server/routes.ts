@@ -1095,6 +1095,22 @@ export async function registerRoutes(
   app.post(api.products.create.path, requireAuth, async (req, res) => {
     try {
       const input = api.products.create.input.parse(req.body);
+      const conflicts = await storage.findProductDuplicates({
+        barcode: input.barcode,
+        name: input.name,
+        nameEn: input.nameEn,
+      });
+      if (conflicts.length > 0) {
+        const messages: Record<string, string> = {
+          barcode: "Barcode already exists",
+          name: "Product name already exists",
+          nameEn: "Latin name already exists",
+        };
+        return res.status(400).json({
+          message: messages[conflicts[0].field],
+          conflicts,
+        });
+      }
       const data = await storage.createProduct(input);
       res.status(201).json(data);
     } catch (err: any) {
@@ -1102,9 +1118,12 @@ export async function registerRoutes(
         return res.status(400).json({ message: err.errors[0].message });
       }
       if (err?.code === '23505') {
-        const detail = err?.detail || '';
+        const detail = String(err?.detail || err?.constraint || '');
         if (detail.includes('barcode')) {
           return res.status(400).json({ message: "Barcode already exists" });
+        }
+        if (detail.includes('name_en') || detail.includes('nameEn')) {
+          return res.status(400).json({ message: "Latin name already exists" });
         }
         return res.status(400).json({ message: "Product name already exists" });
       }
@@ -1116,6 +1135,22 @@ export async function registerRoutes(
     try {
       const id = parseInt(req.params.id);
       const input = api.products.update.input.parse(req.body);
+      const conflicts = await storage.findProductDuplicates({
+        barcode: input.barcode,
+        name: input.name,
+        nameEn: input.nameEn,
+      }, id);
+      if (conflicts.length > 0) {
+        const messages: Record<string, string> = {
+          barcode: "Barcode already exists",
+          name: "Product name already exists",
+          nameEn: "Latin name already exists",
+        };
+        return res.status(400).json({
+          message: messages[conflicts[0].field],
+          conflicts,
+        });
+      }
       const data = await storage.updateProduct(id, input);
       res.json(data);
     } catch (err: any) {
@@ -1123,9 +1158,12 @@ export async function registerRoutes(
         return res.status(400).json({ message: err.errors[0].message });
       }
       if (err?.code === '23505') {
-        const detail = err?.detail || '';
+        const detail = String(err?.detail || err?.constraint || '');
         if (detail.includes('barcode')) {
           return res.status(400).json({ message: "Barcode already exists" });
+        }
+        if (detail.includes('name_en') || detail.includes('nameEn')) {
+          return res.status(400).json({ message: "Latin name already exists" });
         }
         return res.status(400).json({ message: "Product name already exists" });
       }

@@ -23,7 +23,7 @@ import { Switch } from "@/components/ui/switch";
 import {
   Plus, Loader2, Pencil, Trash2, Upload, ImageIcon, ArrowLeft, RotateCcw,
   ChevronLeft, ChevronRight, Filter, X, EyeOff, Star, Shuffle, Search,
-  Package, Scale, Tag, Layers, BadgeCheck, FolderTree, Boxes, Ruler
+  Package, Scale, Tag, Layers, BadgeCheck, FolderTree, Boxes, Ruler, ShieldAlert, ScanBarcode, Type
 } from "lucide-react";
 import { IconProduct } from "@/components/erp-icons";
 import { Link } from "wouter";
@@ -110,6 +110,42 @@ function convertByDinarRate(value: string, from: FxSide, rate: number): string {
     : formatAmountInput(n * rate, "IQD");
 }
 
+type DupField = "barcode" | "name" | "nameEn";
+type DupConflict = { field: DupField; value: string };
+
+function normKey(v: string) {
+  return v.trim().toLowerCase();
+}
+
+function findProductDuplicates(
+  list: Product[],
+  values: { barcode: string; name: string; nameEn?: string | null },
+  excludeId?: number,
+): DupConflict[] {
+  const barcode = String(values.barcode ?? "").trim();
+  const name = String(values.name ?? "").trim();
+  const nameEn = String(values.nameEn ?? "").trim();
+  const conflicts: DupConflict[] = [];
+  for (const p of list) {
+    if (excludeId != null && p.id === excludeId) continue;
+    if (barcode && normKey(p.barcode) === normKey(barcode)) {
+      conflicts.push({ field: "barcode", value: barcode });
+    }
+    if (name && normKey(p.name) === normKey(name)) {
+      conflicts.push({ field: "name", value: name });
+    }
+    if (nameEn && normKey(String(p.nameEn ?? "")) === normKey(nameEn)) {
+      conflicts.push({ field: "nameEn", value: nameEn });
+    }
+  }
+  const seen = new Set<DupField>();
+  return conflicts.filter((c) => {
+    if (seen.has(c.field)) return false;
+    seen.add(c.field);
+    return true;
+  });
+}
+
 function getDefaultDinarPerDollar(): string {
   try {
     const { base, rates } = loadExchangeRates();
@@ -174,6 +210,8 @@ export default function ProductsPage() {
   const [flagFilter, setFlagFilter]       = useState<"" | "hidden" | "favorite" | "hasScale">("");
   const [currentPage, setCurrentPage]     = useState(1);
   const [formOpen, setFormOpen]           = useState(false);
+  const [dupDialogOpen, setDupDialogOpen] = useState(false);
+  const [dupConflicts, setDupConflicts]   = useState<DupConflict[]>([]);
 
   const { data: usdToIqdSetting } = useQuery<{ key: string; value: string | null }>({
     queryKey: ["/api/system-settings", "usd_to_iqd_rate"],
@@ -240,8 +278,66 @@ export default function ProductsPage() {
     if (!enabled) return;
     const rate = parseFloat(String(form.getValues("dinarPerDollar") || "0"));
     if (!(rate > 0)) return;
-    form.setValue(peerField, convertByDinarRate(value, from, rate), { shouldDirty: true });
+    form.setValue(peerField, convertByDinarRate(value, from, rate), {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: false,
+    });
   }, [form]);
+
+  /** Fill small-unit sell IQD/USD = big-unit sell ÷ conversion factor (requires rate + sell FX on). */
+  const fillSmallSellFromBig = useCallback((bigIqdIn?: string, bigUsdIn?: string) => {
+    if (!autoSellFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !Number.isFinite(rate) || !(rate > 0)) return;
+
+    const factorNum = Number(form.getValues("conversionFactor"));
+    const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+
+    let bigIqd = String(bigIqdIn ?? form.getValues("bigUnitPriceIqd") ?? "").trim();
+    let bigUsd = String(bigUsdIn ?? form.getValues("bigUnitPriceUsd") ?? "").trim();
+
+    if (bigIqd === "" && bigUsd === "") {
+      form.setValue("smallUnitPriceIqd", "");
+      form.setValue("smallUnitPriceUsd", "");
+      return;
+    }
+
+    if (bigIqd !== "" && bigUsd === "") bigUsd = convertByDinarRate(bigIqd, "IQD", rate);
+    if (bigUsd !== "" && bigIqd === "") bigIqd = convertByDinarRate(bigUsd, "USD", rate);
+
+    const iqdNum = parseFloat(bigIqd);
+    const usdNum = parseFloat(bigUsd);
+    form.setValue(
+      "smallUnitPriceIqd",
+      bigIqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+    form.setValue(
+      "smallUnitPriceUsd",
+      bigUsd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+  }, [autoSellFx, form]);
+
+  const onBigSellChange = useCallback((from: FxSide, value: string, fieldOnChange: (v: string) => void) => {
+    fieldOnChange(value);
+    if (!autoSellFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !(rate > 0)) return;
+
+    if (from === "IQD") {
+      const usd = convertByDinarRate(value, "IQD", rate);
+      form.setValue("bigUnitPriceUsd", usd, { shouldDirty: true, shouldTouch: true });
+      fillSmallSellFromBig(value, usd);
+    } else {
+      const iqd = convertByDinarRate(value, "USD", rate);
+      form.setValue("bigUnitPriceIqd", iqd, { shouldDirty: true, shouldTouch: true });
+      fillSmallSellFromBig(iqd, value);
+    }
+  }, [autoSellFx, form, fillSmallSellFromBig]);
 
   const startEdit = (product: Product) => {
     setEditingProduct(product);
@@ -275,7 +371,29 @@ export default function ProductsPage() {
     form.setValue("barcode", bc);
   };
 
+  const showDuplicateDialog = (conflicts: DupConflict[]) => {
+    setDupConflicts(conflicts);
+    setDupDialogOpen(true);
+    for (const c of conflicts) {
+      const msg =
+        c.field === "barcode" ? t("Barcode already exists")
+        : c.field === "name" ? t("Product name already exists")
+        : t("Latin name already exists");
+      form.setError(c.field, { type: "duplicate", message: msg });
+    }
+  };
+
   const onSubmit = (values: ProductFormInput) => {
+    const conflicts = findProductDuplicates(
+      productsList || [],
+      { barcode: values.barcode, name: values.name, nameEn: values.nameEn },
+      editingProduct?.id,
+    );
+    if (conflicts.length > 0) {
+      showDuplicateDialog(conflicts);
+      return;
+    }
+
     const payload = {
       ...values,
       bigUnitPriceUsd: zeroAmount(values.bigUnitPriceUsd),
@@ -295,15 +413,26 @@ export default function ProductsPage() {
       conversionFactor: Number(values.conversionFactor) || 1,
       dinarPerDollar: zeroAmount(values.dinarPerDollar || settingsDinarPerDollar),
     };
+
+    const handleDupError = (err: Error) => {
+      const msg = err.message || "";
+      const mapped: DupConflict[] = [];
+      if (msg.includes("Barcode")) mapped.push({ field: "barcode", value: String(values.barcode || "") });
+      if (msg.includes("Product name") || msg.includes("name already")) mapped.push({ field: "name", value: String(values.name || "") });
+      if (msg.includes("Latin name")) mapped.push({ field: "nameEn", value: String(values.nameEn || "") });
+      if (mapped.length > 0) showDuplicateDialog(mapped);
+      else toast({ title: editingProduct ? t("Failed to update product") : t("Failed to add product"), description: t(msg), variant: "destructive" });
+    };
+
     if (editingProduct) {
       updateProduct({ id: editingProduct.id, data: payload }, {
         onSuccess: () => { cancelEdit(); toast({ title: t("Product updated successfully") }); },
-        onError: (err) => toast({ title: t("Failed to update product"), description: t(err.message), variant: "destructive" }),
+        onError: handleDupError,
       });
     } else {
       createProduct(payload, {
         onSuccess: () => { form.reset(buildDefaultFormValues()); setFormOpen(false); toast({ title: t("Product added successfully") }); },
-        onError: (err) => toast({ title: t("Failed to add product"), description: t(err.message), variant: "destructive" }),
+        onError: handleDupError,
       });
     }
   };
@@ -485,6 +614,60 @@ export default function ProductsPage() {
             </div>
           )}
         </div>
+
+        {/* ── Duplicate product alert ── */}
+        <AlertDialog open={dupDialogOpen} onOpenChange={setDupDialogOpen}>
+          <AlertDialogContent className="max-w-md rounded-2xl border-rose-200/70 dark:border-rose-900/50 shadow-2xl overflow-hidden p-0">
+            <div className="bg-gradient-to-br from-rose-50 via-white to-amber-50/60 dark:from-rose-950/40 dark:via-background dark:to-amber-950/20 px-6 pt-6 pb-4">
+              <AlertDialogHeader className="space-y-3 text-center sm:text-center items-center">
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/25">
+                  <ShieldAlert className="h-7 w-7 text-white" />
+                </div>
+                <AlertDialogTitle className="text-xl font-black tracking-tight text-rose-950 dark:text-rose-50">
+                  {t("Duplicate product data")}
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-sm text-muted-foreground leading-relaxed">
+                  {t("Duplicate product data desc")}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <ul className="mt-4 space-y-2">
+                {dupConflicts.map((c) => {
+                  const label =
+                    c.field === "barcode" ? t("Barcode")
+                    : c.field === "name" ? t("Name")
+                    : t("Latin Name");
+                  const Icon = c.field === "barcode" ? ScanBarcode : Type;
+                  return (
+                    <li
+                      key={c.field}
+                      className="flex items-center gap-3 rounded-xl border border-rose-200/80 dark:border-rose-900/40 bg-white/80 dark:bg-background/60 px-3 py-2.5"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1 text-start">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600/80 dark:text-rose-300/80">{label}</div>
+                        <div className="truncate text-sm font-semibold text-foreground" dir="auto">{c.value}</div>
+                      </div>
+                      <Badge variant="outline" className="shrink-0 border-rose-300 text-rose-700 dark:text-rose-300 font-bold text-[10px]">
+                        {t("Already exists")}
+                      </Badge>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <AlertDialogFooter className="px-6 py-4 bg-muted/30 border-t border-border/50 sm:justify-center">
+              <AlertDialogAction
+                className="min-w-[140px] h-10 rounded-xl font-bold bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-700 hover:to-orange-700"
+                onClick={() => setDupDialogOpen(false)}
+                data-testid="button-dismiss-duplicate"
+              >
+                {t("Got it")}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
 
         {/* ── Product Dialog ── */}
         <Dialog open={formOpen} onOpenChange={(open) => { if (!open) cancelEdit(); else setFormOpen(true); }}>
@@ -771,7 +954,7 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="IQD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "IQD", "bigUnitPriceUsd", v); }}
+                                  onChange={(v) => onBigSellChange("IQD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
@@ -789,7 +972,7 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="USD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "USD", "bigUnitPriceIqd", v); }}
+                                  onChange={(v) => onBigSellChange("USD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
@@ -1042,7 +1225,22 @@ export default function ProductsPage() {
                     <FormField control={form.control} name="conversionFactor" render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="font-bold text-sm">{t("Conversion Factor")}</FormLabel>
-                        <FormControl><Input type="number" placeholder="1" className="h-10 text-sm" {...field} onChange={e => field.onChange(Number(e.target.value))} disabled={!!sameUnits} data-testid="input-conversion-factor" /></FormControl>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder="1"
+                            className="h-10 text-sm"
+                            {...field}
+                            onChange={(e) => {
+                              const n = Number(e.target.value);
+                              field.onChange(n);
+                              form.setValue("conversionFactor", n);
+                              fillSmallSellFromBig();
+                            }}
+                            disabled={!!sameUnits}
+                            data-testid="input-conversion-factor"
+                          />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
@@ -1097,6 +1295,17 @@ export default function ProductsPage() {
                             className="h-10 text-sm"
                             {...field}
                             value={field.value ?? ""}
+                            onChange={(e) => {
+                              const v = e.target.value;
+                              field.onChange(v);
+                              form.setValue("dinarPerDollar", v);
+                              // keep big IQD/USD peer in sync, then small from big÷factor
+                              const bigIqd = String(form.getValues("bigUnitPriceIqd") ?? "").trim();
+                              const bigUsd = String(form.getValues("bigUnitPriceUsd") ?? "").trim();
+                              if (autoSellFx && bigIqd) syncLinkedPrice(true, "IQD", "bigUnitPriceUsd", bigIqd);
+                              else if (autoSellFx && bigUsd) syncLinkedPrice(true, "USD", "bigUnitPriceIqd", bigUsd);
+                              fillSmallSellFromBig();
+                            }}
                             data-testid="input-dinar-per-dollar"
                           />
                         </FormControl>
@@ -1106,33 +1315,60 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
-                {/* ── Submit + auto FX toggles ── */}
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <div className="flex flex-wrap items-center gap-2 me-auto">
-                    <label className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 dark:bg-emerald-950/20 px-2.5 py-1.5 h-10" data-testid="toggle-auto-sell-fx">
-                      <Switch checked={autoSellFx} onCheckedChange={setAutoSellFx} className="data-[state=checked]:bg-emerald-600" />
-                      <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 whitespace-nowrap">
-                        {t("Auto Sell FX")} · {autoSellFx ? t("Enabled") : t("Off")}
-                      </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 dark:bg-amber-950/20 px-2.5 py-1.5 h-10" data-testid="toggle-auto-wholesale-fx">
-                      <Switch checked={autoWholesaleFx} onCheckedChange={setAutoWholesaleFx} className="data-[state=checked]:bg-amber-600" />
-                      <span className="text-xs font-bold text-amber-800 dark:text-amber-300 whitespace-nowrap">
-                        {t("Auto Wholesale FX")} · {autoWholesaleFx ? t("Enabled") : t("Off")}
-                      </span>
-                    </label>
-                    <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 dark:bg-slate-900/40 px-2.5 py-1.5 h-10" data-testid="toggle-auto-cost-fx">
-                      <Switch checked={autoCostFx} onCheckedChange={setAutoCostFx} className="data-[state=checked]:bg-slate-700" />
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                        {t("Auto Cost FX")} · {autoCostFx ? t("Enabled") : t("Off")}
-                      </span>
-                    </label>
-                  </div>
-                  <Button type="submit" disabled={isSaving} className="min-w-[140px] flex-1 h-10 font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700" data-testid="button-save-product">
+                {/* ── Auto FX toggles + Save on one row ── */}
+                <div className="flex items-center gap-2 pt-0.5 flex-nowrap overflow-x-auto">
+                    <label className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 dark:bg-emerald-950/20 px-2.5 py-1.5 h-10 shrink-0" data-testid="toggle-auto-sell-fx">
+                    <Switch
+                      checked={autoSellFx}
+                      onCheckedChange={(v) => {
+                        setAutoSellFx(v);
+                        if (v) {
+                          const bigIqd = String(form.getValues("bigUnitPriceIqd") ?? "").trim();
+                          const bigUsd = String(form.getValues("bigUnitPriceUsd") ?? "").trim();
+                          if (bigIqd) syncLinkedPrice(true, "IQD", "bigUnitPriceUsd", bigIqd);
+                          else if (bigUsd) syncLinkedPrice(true, "USD", "bigUnitPriceIqd", bigUsd);
+                          // fillSmallSellFromBig reads autoSellFx from closure — call with next tick after state update
+                          queue.setTimeout(() => {
+                            const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+                            const rate = parseFloat(rateRaw);
+                            if (rateRaw === "" || !(rate > 0)) return;
+                            const factorNum = Number(form.getValues("conversionFactor"));
+                            const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+                            let iqd = String(form.getValues("bigUnitPriceIqd") ?? "").trim();
+                            let usd = String(form.getValues("bigUnitPriceUsd") ?? "").trim();
+                            if (iqd === "" && usd === "") return;
+                            if (iqd !== "" && usd === "") usd = convertByDinarRate(iqd, "IQD", rate);
+                            if (usd !== "" && iqd === "") iqd = convertByDinarRate(usd, "USD", rate);
+                            const iqdNum = parseFloat(iqd);
+                            const usdNum = parseFloat(usd);
+                            form.setValue("smallUnitPriceIqd", iqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "", { shouldDirty: true, shouldTouch: true });
+                            form.setValue("smallUnitPriceUsd", usd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "", { shouldDirty: true, shouldTouch: true });
+                          }, 0);
+                        }
+                      }}
+                      className="data-[state=checked]:bg-emerald-600"
+                    />
+                    <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 whitespace-nowrap">
+                      {t("Auto Sell FX")} · {autoSellFx ? t("Enabled") : t("Off")}
+                    </span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 dark:bg-amber-950/20 px-2.5 py-1.5 h-10 shrink-0" data-testid="toggle-auto-wholesale-fx">
+                    <Switch checked={autoWholesaleFx} onCheckedChange={setAutoWholesaleFx} className="data-[state=checked]:bg-amber-600" />
+                    <span className="text-xs font-bold text-amber-800 dark:text-amber-300 whitespace-nowrap">
+                      {t("Auto Wholesale FX")} · {autoWholesaleFx ? t("Enabled") : t("Off")}
+                    </span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 dark:bg-slate-900/40 px-2.5 py-1.5 h-10 shrink-0" data-testid="toggle-auto-cost-fx">
+                    <Switch checked={autoCostFx} onCheckedChange={setAutoCostFx} className="data-[state=checked]:bg-slate-700" />
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                      {t("Auto Cost FX")} · {autoCostFx ? t("Enabled") : t("Off")}
+                    </span>
+                  </label>
+                  <Button type="submit" disabled={isSaving} className="ms-auto h-10 px-8 shrink-0 font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700" data-testid="button-save-product">
                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin me-2" /> : null}
                     {editingProduct ? t("Update") : t("Save")}
                   </Button>
-                  <Button type="button" variant="outline" className="h-10 px-5" onClick={() => form.reset(buildDefaultFormValues())} data-testid="button-reset-form">
+                  <Button type="button" variant="outline" className="h-10 px-5 shrink-0" onClick={() => form.reset(buildDefaultFormValues())} data-testid="button-reset-form">
                     <RotateCcw className="h-4 w-4" />
                   </Button>
                 </div>
