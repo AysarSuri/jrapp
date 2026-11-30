@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
@@ -19,6 +19,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Switch } from "@/components/ui/switch";
 import {
   Plus, Loader2, Pencil, Trash2, Upload, ImageIcon, ArrowLeft, RotateCcw,
   ChevronLeft, ChevronRight, Filter, X, EyeOff, Star, Shuffle, Search,
@@ -31,6 +32,7 @@ import { getProductName, getUnitName, resolveUnitName } from "@/lib/language-uti
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AmountInput } from "@/components/amount-input";
+import { formatAmountInput } from "@/hooks/use-default-currency";
 import { formatNumber } from "@/lib/format-utils";
 import { SearchableCombobox } from "@/components/ui/searchable-combobox";
 
@@ -87,6 +89,25 @@ function zeroInt(v: unknown): number {
   if (v === "" || v == null) return 0;
   const n = Number(v);
   return Number.isFinite(n) ? n : 0;
+}
+
+type FxSide = "IQD" | "USD";
+type PriceFieldName =
+  | "bigUnitPriceIqd" | "bigUnitPriceUsd"
+  | "smallUnitPriceIqd" | "smallUnitPriceUsd"
+  | "bigUnitWholesalePriceIqd" | "bigUnitWholesalePriceUsd"
+  | "smallUnitWholesalePriceIqd" | "smallUnitWholesalePriceUsd"
+  | "bigUnitBuyPriceIqd" | "bigUnitBuyPriceUsd"
+  | "smallUnitBuyPriceIqd" | "smallUnitBuyPriceUsd";
+
+function convertByDinarRate(value: string, from: FxSide, rate: number): string {
+  const raw = String(value ?? "").trim();
+  if (raw === "") return "";
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n) || !(rate > 0)) return "";
+  return from === "IQD"
+    ? formatAmountInput(n / rate, "USD")
+    : formatAmountInput(n * rate, "IQD");
 }
 
 function getDefaultDinarPerDollar(): string {
@@ -172,6 +193,9 @@ export default function ProductsPage() {
   const bigUnit = form.watch("bigUnit");
   const smallUnit = form.watch("smallUnit");
   const sameUnits = bigUnit && smallUnit && bigUnit === smallUnit;
+  const [autoSellFx, setAutoSellFx] = useState(true);
+  const [autoWholesaleFx, setAutoWholesaleFx] = useState(true);
+  const [autoCostFx, setAutoCostFx] = useState(true);
 
   useEffect(() => { if (sameUnits) form.setValue("conversionFactor", 1); }, [bigUnit, smallUnit, sameUnits]);
 
@@ -188,19 +212,40 @@ export default function ProductsPage() {
     dinarPerDollar: settingsDinarPerDollar,
   });
 
+  const resetFxToggles = () => {
+    setAutoSellFx(true);
+    setAutoWholesaleFx(true);
+    setAutoCostFx(true);
+  };
+
   const openAddForm = () => {
     setEditingProduct(null);
     form.reset(buildDefaultFormValues());
+    resetFxToggles();
     setFormOpen(true);
   };
   const cancelEdit = () => {
     setEditingProduct(null);
     form.reset(buildDefaultFormValues());
+    resetFxToggles();
     setFormOpen(false);
   };
 
+  const syncLinkedPrice = useCallback((
+    enabled: boolean,
+    from: FxSide,
+    peerField: PriceFieldName,
+    value: string,
+  ) => {
+    if (!enabled) return;
+    const rate = parseFloat(String(form.getValues("dinarPerDollar") || "0"));
+    if (!(rate > 0)) return;
+    form.setValue(peerField, convertByDinarRate(value, from, rate), { shouldDirty: true });
+  }, [form]);
+
   const startEdit = (product: Product) => {
     setEditingProduct(product);
+    resetFxToggles();
     setFormOpen(true);
     const savedRate = parseFloat(String((product as any).dinarPerDollar ?? "0"));
     form.reset({
@@ -722,7 +767,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "IQD", "bigUnitPriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -731,7 +785,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "USD", "bigUnitPriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -743,7 +806,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "IQD", "bigUnitWholesalePriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -752,7 +824,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "USD", "bigUnitWholesalePriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -764,7 +845,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "IQD", "bigUnitBuyPriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -773,7 +863,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "USD", "bigUnitBuyPriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -820,7 +919,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "IQD", "smallUnitPriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -829,7 +937,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoSellFx, "USD", "smallUnitPriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -841,7 +958,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "IQD", "smallUnitWholesalePriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -850,7 +976,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "USD", "smallUnitWholesalePriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -862,7 +997,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">IQD</FormLabel>
-                              <FormControl><AmountInput currency="IQD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="IQD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "IQD", "smallUnitBuyPriceUsd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -871,7 +1015,16 @@ export default function ProductsPage() {
                           <FormItem className="flex-1 space-y-0 min-w-0">
                             <div className="flex items-center gap-1">
                               <FormLabel className="text-[10px] font-bold text-muted-foreground shrink-0 w-7">USD</FormLabel>
-                              <FormControl><AmountInput currency="USD" value={field.value} onChange={field.onChange} onBlur={field.onBlur} name={field.name} ref={field.ref} /></FormControl>
+                              <FormControl>
+                                <AmountInput
+                                  currency="USD"
+                                  value={field.value}
+                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "USD", "smallUnitBuyPriceIqd", v); }}
+                                  onBlur={field.onBlur}
+                                  name={field.name}
+                                  ref={field.ref}
+                                />
+                              </FormControl>
                             </div>
                             <FormMessage />
                           </FormItem>
@@ -953,9 +1106,29 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
-                {/* ── Submit ── */}
-                <div className="flex items-center gap-3 pt-0.5">
-                  <Button type="submit" disabled={isSaving} className="flex-1 h-10 font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700" data-testid="button-save-product">
+                {/* ── Submit + auto FX toggles ── */}
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-2 me-auto">
+                    <label className="inline-flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 dark:bg-emerald-950/20 px-2.5 py-1.5 h-10" data-testid="toggle-auto-sell-fx">
+                      <Switch checked={autoSellFx} onCheckedChange={setAutoSellFx} className="data-[state=checked]:bg-emerald-600" />
+                      <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 whitespace-nowrap">
+                        {t("Auto Sell FX")} · {autoSellFx ? t("Enabled") : t("Off")}
+                      </span>
+                    </label>
+                    <label className="inline-flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 dark:bg-amber-950/20 px-2.5 py-1.5 h-10" data-testid="toggle-auto-wholesale-fx">
+                      <Switch checked={autoWholesaleFx} onCheckedChange={setAutoWholesaleFx} className="data-[state=checked]:bg-amber-600" />
+                      <span className="text-xs font-bold text-amber-800 dark:text-amber-300 whitespace-nowrap">
+                        {t("Auto Wholesale FX")} · {autoWholesaleFx ? t("Enabled") : t("Off")}
+                      </span>
+                    </label>
+                    <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 dark:bg-slate-900/40 px-2.5 py-1.5 h-10" data-testid="toggle-auto-cost-fx">
+                      <Switch checked={autoCostFx} onCheckedChange={setAutoCostFx} className="data-[state=checked]:bg-slate-700" />
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                        {t("Auto Cost FX")} · {autoCostFx ? t("Enabled") : t("Off")}
+                      </span>
+                    </label>
+                  </div>
+                  <Button type="submit" disabled={isSaving} className="min-w-[140px] flex-1 h-10 font-bold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700" data-testid="button-save-product">
                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin me-2" /> : null}
                     {editingProduct ? t("Update") : t("Save")}
                   </Button>
