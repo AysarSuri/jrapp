@@ -93,7 +93,8 @@ export function SearchableCombobox({
   const tone = ACCENTS[accent];
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    // modal: required inside Dialog — otherwise body pointer-events:none blocks option clicks
+    <Popover open={open} onOpenChange={setOpen} modal>
       <PopoverTrigger asChild>
         <Button
           type="button"
@@ -151,7 +152,7 @@ export function SearchableCombobox({
         align="start"
         sideOffset={6}
         className={cn(
-          "w-[var(--radix-popover-trigger-width)] min-w-[240px] overflow-hidden rounded-2xl border border-border/60 bg-popover p-0 shadow-2xl ring-1 ring-black/5 dark:ring-white/10",
+          "pointer-events-auto w-[var(--radix-popover-trigger-width)] min-w-[240px] overflow-hidden rounded-2xl border border-border/60 bg-popover p-0 shadow-2xl ring-1 ring-black/5 dark:ring-white/10",
           contentClassName,
         )}
       >
