@@ -360,6 +360,114 @@ export default function ProductsPage() {
     }
   }, [autoSellFx, form, fillSmallSellFromBig]);
 
+  /** Fill small-unit wholesale IQD/USD = big wholesale ÷ conversion factor (requires rate + wholesale FX on). */
+  const fillSmallWholesaleFromBig = useCallback((bigIqdIn?: string, bigUsdIn?: string) => {
+    if (!autoWholesaleFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !Number.isFinite(rate) || !(rate > 0)) return;
+
+    const factorNum = Number(form.getValues("conversionFactor"));
+    const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+
+    let bigIqd = String(bigIqdIn ?? form.getValues("bigUnitWholesalePriceIqd") ?? "").trim();
+    let bigUsd = String(bigUsdIn ?? form.getValues("bigUnitWholesalePriceUsd") ?? "").trim();
+
+    if (bigIqd === "" && bigUsd === "") {
+      form.setValue("smallUnitWholesalePriceIqd", "");
+      form.setValue("smallUnitWholesalePriceUsd", "");
+      return;
+    }
+
+    if (bigIqd !== "" && bigUsd === "") bigUsd = convertByDinarRate(bigIqd, "IQD", rate);
+    if (bigUsd !== "" && bigIqd === "") bigIqd = convertByDinarRate(bigUsd, "USD", rate);
+
+    const iqdNum = parseFloat(bigIqd);
+    const usdNum = parseFloat(bigUsd);
+    form.setValue(
+      "smallUnitWholesalePriceIqd",
+      bigIqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+    form.setValue(
+      "smallUnitWholesalePriceUsd",
+      bigUsd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+  }, [autoWholesaleFx, form]);
+
+  const onBigWholesaleChange = useCallback((from: FxSide, value: string, fieldOnChange: (v: string) => void) => {
+    fieldOnChange(value);
+    if (!autoWholesaleFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !(rate > 0)) return;
+
+    if (from === "IQD") {
+      const usd = convertByDinarRate(value, "IQD", rate);
+      form.setValue("bigUnitWholesalePriceUsd", usd, { shouldDirty: true, shouldTouch: true });
+      fillSmallWholesaleFromBig(value, usd);
+    } else {
+      const iqd = convertByDinarRate(value, "USD", rate);
+      form.setValue("bigUnitWholesalePriceIqd", iqd, { shouldDirty: true, shouldTouch: true });
+      fillSmallWholesaleFromBig(iqd, value);
+    }
+  }, [autoWholesaleFx, form, fillSmallWholesaleFromBig]);
+
+  /** Fill small-unit cost IQD/USD = big cost ÷ conversion factor (requires rate + cost FX on). */
+  const fillSmallCostFromBig = useCallback((bigIqdIn?: string, bigUsdIn?: string) => {
+    if (!autoCostFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !Number.isFinite(rate) || !(rate > 0)) return;
+
+    const factorNum = Number(form.getValues("conversionFactor"));
+    const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+
+    let bigIqd = String(bigIqdIn ?? form.getValues("bigUnitBuyPriceIqd") ?? "").trim();
+    let bigUsd = String(bigUsdIn ?? form.getValues("bigUnitBuyPriceUsd") ?? "").trim();
+
+    if (bigIqd === "" && bigUsd === "") {
+      form.setValue("smallUnitBuyPriceIqd", "");
+      form.setValue("smallUnitBuyPriceUsd", "");
+      return;
+    }
+
+    if (bigIqd !== "" && bigUsd === "") bigUsd = convertByDinarRate(bigIqd, "IQD", rate);
+    if (bigUsd !== "" && bigIqd === "") bigIqd = convertByDinarRate(bigUsd, "USD", rate);
+
+    const iqdNum = parseFloat(bigIqd);
+    const usdNum = parseFloat(bigUsd);
+    form.setValue(
+      "smallUnitBuyPriceIqd",
+      bigIqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+    form.setValue(
+      "smallUnitBuyPriceUsd",
+      bigUsd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "",
+      { shouldDirty: true, shouldTouch: true },
+    );
+  }, [autoCostFx, form]);
+
+  const onBigCostChange = useCallback((from: FxSide, value: string, fieldOnChange: (v: string) => void) => {
+    fieldOnChange(value);
+    if (!autoCostFx) return;
+    const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+    const rate = parseFloat(rateRaw);
+    if (rateRaw === "" || !(rate > 0)) return;
+
+    if (from === "IQD") {
+      const usd = convertByDinarRate(value, "IQD", rate);
+      form.setValue("bigUnitBuyPriceUsd", usd, { shouldDirty: true, shouldTouch: true });
+      fillSmallCostFromBig(value, usd);
+    } else {
+      const iqd = convertByDinarRate(value, "USD", rate);
+      form.setValue("bigUnitBuyPriceIqd", iqd, { shouldDirty: true, shouldTouch: true });
+      fillSmallCostFromBig(iqd, value);
+    }
+  }, [autoCostFx, form, fillSmallCostFromBig]);
+
   const startEdit = (product: Product) => {
     setEditingProduct(product);
     resetFxToggles();
@@ -1056,10 +1164,11 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="IQD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "IQD", "bigUnitWholesalePriceUsd", v); }}
+                                  onChange={(v) => onBigWholesaleChange("IQD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
+                                  data-testid="input-big-wholesale-iqd"
                                 />
                               </FormControl>
                             </div>
@@ -1074,10 +1183,11 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="USD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoWholesaleFx, "USD", "bigUnitWholesalePriceIqd", v); }}
+                                  onChange={(v) => onBigWholesaleChange("USD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
+                                  data-testid="input-big-wholesale-usd"
                                 />
                               </FormControl>
                             </div>
@@ -1095,10 +1205,11 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="IQD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "IQD", "bigUnitBuyPriceUsd", v); }}
+                                  onChange={(v) => onBigCostChange("IQD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
+                                  data-testid="input-big-cost-iqd"
                                 />
                               </FormControl>
                             </div>
@@ -1113,10 +1224,11 @@ export default function ProductsPage() {
                                 <AmountInput
                                   currency="USD"
                                   value={field.value}
-                                  onChange={(v) => { field.onChange(v); syncLinkedPrice(autoCostFx, "USD", "bigUnitBuyPriceIqd", v); }}
+                                  onChange={(v) => onBigCostChange("USD", v, field.onChange)}
                                   onBlur={field.onBlur}
                                   name={field.name}
                                   ref={field.ref}
+                                  data-testid="input-big-cost-usd"
                                 />
                               </FormControl>
                             </div>
@@ -1299,6 +1411,8 @@ export default function ProductsPage() {
                               field.onChange(n);
                               form.setValue("conversionFactor", n);
                               fillSmallSellFromBig();
+                              fillSmallWholesaleFromBig();
+                              fillSmallCostFromBig();
                             }}
                             disabled={!!sameUnits}
                             data-testid="input-conversion-factor"
@@ -1368,6 +1482,16 @@ export default function ProductsPage() {
                               if (autoSellFx && bigIqd) syncLinkedPrice(true, "IQD", "bigUnitPriceUsd", bigIqd);
                               else if (autoSellFx && bigUsd) syncLinkedPrice(true, "USD", "bigUnitPriceIqd", bigUsd);
                               fillSmallSellFromBig();
+                              const whIqd = String(form.getValues("bigUnitWholesalePriceIqd") ?? "").trim();
+                              const whUsd = String(form.getValues("bigUnitWholesalePriceUsd") ?? "").trim();
+                              if (autoWholesaleFx && whIqd) syncLinkedPrice(true, "IQD", "bigUnitWholesalePriceUsd", whIqd);
+                              else if (autoWholesaleFx && whUsd) syncLinkedPrice(true, "USD", "bigUnitWholesalePriceIqd", whUsd);
+                              fillSmallWholesaleFromBig();
+                              const costIqd = String(form.getValues("bigUnitBuyPriceIqd") ?? "").trim();
+                              const costUsd = String(form.getValues("bigUnitBuyPriceUsd") ?? "").trim();
+                              if (autoCostFx && costIqd) syncLinkedPrice(true, "IQD", "bigUnitBuyPriceUsd", costIqd);
+                              else if (autoCostFx && costUsd) syncLinkedPrice(true, "USD", "bigUnitBuyPriceIqd", costUsd);
+                              fillSmallCostFromBig();
                             }}
                             data-testid="input-dinar-per-dollar"
                           />
@@ -1416,13 +1540,69 @@ export default function ProductsPage() {
                     </span>
                   </label>
                   <label className="inline-flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 dark:bg-amber-950/20 px-2.5 py-1.5 h-10 shrink-0" data-testid="toggle-auto-wholesale-fx">
-                    <Switch checked={autoWholesaleFx} onCheckedChange={setAutoWholesaleFx} className="data-[state=checked]:bg-amber-600" />
+                    <Switch
+                      checked={autoWholesaleFx}
+                      onCheckedChange={(v) => {
+                        setAutoWholesaleFx(v);
+                        if (v) {
+                          const bigIqd = String(form.getValues("bigUnitWholesalePriceIqd") ?? "").trim();
+                          const bigUsd = String(form.getValues("bigUnitWholesalePriceUsd") ?? "").trim();
+                          if (bigIqd) syncLinkedPrice(true, "IQD", "bigUnitWholesalePriceUsd", bigIqd);
+                          else if (bigUsd) syncLinkedPrice(true, "USD", "bigUnitWholesalePriceIqd", bigUsd);
+                          window.setTimeout(() => {
+                            const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+                            const rate = parseFloat(rateRaw);
+                            if (rateRaw === "" || !(rate > 0)) return;
+                            const factorNum = Number(form.getValues("conversionFactor"));
+                            const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+                            let iqd = String(form.getValues("bigUnitWholesalePriceIqd") ?? "").trim();
+                            let usd = String(form.getValues("bigUnitWholesalePriceUsd") ?? "").trim();
+                            if (iqd === "" && usd === "") return;
+                            if (iqd !== "" && usd === "") usd = convertByDinarRate(iqd, "IQD", rate);
+                            if (usd !== "" && iqd === "") iqd = convertByDinarRate(usd, "USD", rate);
+                            const iqdNum = parseFloat(iqd);
+                            const usdNum = parseFloat(usd);
+                            form.setValue("smallUnitWholesalePriceIqd", iqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "", { shouldDirty: true, shouldTouch: true });
+                            form.setValue("smallUnitWholesalePriceUsd", usd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "", { shouldDirty: true, shouldTouch: true });
+                          }, 0);
+                        }
+                      }}
+                      className="data-[state=checked]:bg-amber-600"
+                    />
                     <span className="text-xs font-bold text-amber-800 dark:text-amber-300 whitespace-nowrap">
                       {t("Auto Wholesale FX")} · {autoWholesaleFx ? t("Enabled") : t("Off")}
                     </span>
                   </label>
                   <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/80 dark:bg-slate-900/40 px-2.5 py-1.5 h-10 shrink-0" data-testid="toggle-auto-cost-fx">
-                    <Switch checked={autoCostFx} onCheckedChange={setAutoCostFx} className="data-[state=checked]:bg-slate-700" />
+                    <Switch
+                      checked={autoCostFx}
+                      onCheckedChange={(v) => {
+                        setAutoCostFx(v);
+                        if (v) {
+                          const bigIqd = String(form.getValues("bigUnitBuyPriceIqd") ?? "").trim();
+                          const bigUsd = String(form.getValues("bigUnitBuyPriceUsd") ?? "").trim();
+                          if (bigIqd) syncLinkedPrice(true, "IQD", "bigUnitBuyPriceUsd", bigIqd);
+                          else if (bigUsd) syncLinkedPrice(true, "USD", "bigUnitBuyPriceIqd", bigUsd);
+                          window.setTimeout(() => {
+                            const rateRaw = String(form.getValues("dinarPerDollar") ?? "").trim();
+                            const rate = parseFloat(rateRaw);
+                            if (rateRaw === "" || !(rate > 0)) return;
+                            const factorNum = Number(form.getValues("conversionFactor"));
+                            const factor = Number.isFinite(factorNum) && factorNum > 0 ? factorNum : 1;
+                            let iqd = String(form.getValues("bigUnitBuyPriceIqd") ?? "").trim();
+                            let usd = String(form.getValues("bigUnitBuyPriceUsd") ?? "").trim();
+                            if (iqd === "" && usd === "") return;
+                            if (iqd !== "" && usd === "") usd = convertByDinarRate(iqd, "IQD", rate);
+                            if (usd !== "" && iqd === "") iqd = convertByDinarRate(usd, "USD", rate);
+                            const iqdNum = parseFloat(iqd);
+                            const usdNum = parseFloat(usd);
+                            form.setValue("smallUnitBuyPriceIqd", iqd !== "" && Number.isFinite(iqdNum) ? formatAmountInput(iqdNum / factor, "IQD") : "", { shouldDirty: true, shouldTouch: true });
+                            form.setValue("smallUnitBuyPriceUsd", usd !== "" && Number.isFinite(usdNum) ? formatAmountInput(usdNum / factor, "USD") : "", { shouldDirty: true, shouldTouch: true });
+                          }, 0);
+                        }
+                      }}
+                      className="data-[state=checked]:bg-slate-700"
+                    />
                     <span className="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
                       {t("Auto Cost FX")} · {autoCostFx ? t("Enabled") : t("Off")}
                     </span>
