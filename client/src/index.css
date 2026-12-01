@@ -265,6 +265,51 @@ label {
   font-synthesis: none !important;
 }
 
+/* Suppliers CRUD: Rubik Medium + larger readable type */
+.suppliers-rubik-page,
+.suppliers-rubik-page *,
+.suppliers-rubik-page label,
+.suppliers-rubik-page span,
+.suppliers-rubik-page p,
+.suppliers-rubik-page h1,
+.suppliers-rubik-page h2,
+.suppliers-rubik-page h3,
+.suppliers-rubik-page th,
+.suppliers-rubik-page td,
+.suppliers-rubik-page button,
+.suppliers-rubik-page .font-bold,
+.suppliers-rubik-page .font-semibold,
+.suppliers-rubik-page .font-black,
+.suppliers-rubik-page .font-medium,
+.suppliers-rubik-page .font-mono,
+.suppliers-rubik-page .font-mono *,
+.suppliers-rubik-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([role="combobox"]),
+.suppliers-rubik-page select,
+.suppliers-rubik-page textarea,
+.suppliers-rubik-page [role="combobox"],
+.suppliers-rubik-page button[role="combobox"] {
+  font-family: 'RubikMedium', 'Rubik Medium', sans-serif !important;
+  font-weight: 500 !important;
+  font-synthesis: none !important;
+}
+
+.suppliers-rubik-page {
+  font-size: 1rem;
+}
+
+.suppliers-rubik-page label,
+.suppliers-rubik-page th,
+.suppliers-rubik-page td,
+.suppliers-rubik-page button,
+.suppliers-rubik-page [role="combobox"] {
+  font-size: 1rem !important;
+}
+
+.suppliers-rubik-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.suppliers-rubik-page textarea {
+  font-size: 1.0625rem !important;
+}
+
 @layer utilities {
   .glass-effect {
     @apply bg-white/80 dark:bg-card/80 backdrop-blur-xl;

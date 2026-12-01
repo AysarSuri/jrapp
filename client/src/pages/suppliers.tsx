@@ -518,7 +518,7 @@ export default function SuppliersPage() {
       color: #1e293b;
     }
     tr:nth-child(even) { background: #f8fafc; }
-    .mono { font-family: 'Rubik', sans-serif; }
+    .mono { font-family: Rubik, sans-serif; }
     .num { font-weight: 700; color: #94a3b8; width: 34px; }
     .code-cell { font-weight: 800; color: #0f766e; letter-spacing: 0.3px; }
     .name-cell {
@@ -648,47 +648,69 @@ export default function SuppliersPage() {
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t('Suppliers')}</h1>
-          <p className="text-muted-foreground text-sm">{t('Manage your suppliers')}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link href="/supplier-management">
-            <Button variant="outline" size="sm" className="gap-2" data-testid="button-back-supplier-management">
-              <ArrowLeft className="h-5 w-5" />
-              {t("Supplier Management")}
+    <div className="suppliers-rubik-page space-y-5 p-1">
+      <Link href="/supplier-management" data-testid="link-back-supplier-management">
+        <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground h-10 text-base">
+          <ArrowLeft className="h-5 w-5" />
+          {t("Supplier Management")}
+        </Button>
+      </Link>
+
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 p-6 text-white shadow-xl">
+        <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "radial-gradient(circle at 80% 20%, white 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+        <div className="absolute -bottom-10 -start-10 w-44 h-44 rounded-full bg-white/10 blur-2xl" />
+        <div className="absolute -top-8 -end-8 w-36 h-36 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm ring-1 ring-white/30">
+                <IconSupplierList className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold tracking-tight">{t("Suppliers")}</h1>
+                <p className="text-base text-white/85 mt-0.5">{t("Manage your suppliers")}</p>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="rounded-2xl bg-white/15 backdrop-blur-sm ring-1 ring-white/25 px-4 py-2.5 min-w-[110px]">
+              <div className="text-xs text-white/80 uppercase tracking-wider">{t("Total Suppliers")}</div>
+              <div className="text-2xl font-bold mt-0.5">{suppliers.length}</div>
+            </div>
+            {openingTotalsByCurrency.slice(0, 1).map(({ currency, amount }) => (
+              <div key={currency} className="rounded-2xl bg-white/15 backdrop-blur-sm ring-1 ring-white/25 px-4 py-2.5 min-w-[160px]">
+                <div className="text-xs text-white/80 uppercase tracking-wider">{t("Total Opening Balances")}</div>
+                <div className="text-xl font-bold mt-0.5 tabular-nums">{formatAmount(amount, currency)} {currency}</div>
+              </div>
+            ))}
+            <Button
+              className="h-12 gap-2 rounded-2xl bg-white text-orange-700 hover:bg-orange-50 font-bold text-base shadow-lg px-5"
+              onClick={openCreateDialog}
+              data-testid="button-add-supplier"
+            >
+              <Plus className="h-5 w-5" />
+              {t("Add New Supplier")}
             </Button>
-          </Link>
-          <Button
-            size="sm"
-            className="gap-2 shadow-sm"
-            onClick={openCreateDialog}
-            data-testid="button-add-supplier"
-          >
-            <Plus className="h-5 w-5" />
-            {t('Add New Supplier')}
-          </Button>
+          </div>
         </div>
       </div>
 
       <Dialog open={formOpen} onOpenChange={(open) => { if (!open) closeFormDialog(); else setFormOpen(true); }}>
-        <DialogContent className="sm:max-w-[640px] p-0 gap-0 overflow-hidden rounded-2xl border-border/60 shadow-2xl">
-          <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900 px-6 py-5 text-white">
-            <div className="pointer-events-none absolute -top-16 -end-10 h-40 w-40 rounded-full bg-teal-400/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -start-10 h-44 w-44 rounded-full bg-cyan-400/10 blur-3xl" />
+        <DialogContent className="suppliers-rubik-page sm:max-w-[680px] p-0 gap-0 overflow-hidden rounded-3xl border-border/50 shadow-2xl">
+          <div className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-amber-500 to-orange-500 px-6 py-3 text-white">
+            <div className="pointer-events-none absolute -top-16 -end-10 h-40 w-40 rounded-full bg-white/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 -start-10 h-44 w-44 rounded-full bg-amber-200/20 blur-3xl" />
             <DialogHeader className="relative space-y-2 text-start">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30 backdrop-blur">
                   {editingClient ? <Pencil className="h-5 w-5" /> : <Building2 className="h-5 w-5" />}
                 </div>
                 <div>
-                  <DialogTitle className="text-xl font-bold tracking-tight text-white">
-                    {editingClient ? t('Edit Supplier') : t('Add New Supplier')}
+                  <DialogTitle className="text-2xl font-bold tracking-tight text-white">
+                    {editingClient ? t("Edit Supplier") : t("Add New Supplier")}
                   </DialogTitle>
-                  <DialogDescription className="text-sm text-white/70">
-                    {editingClient ? t('Manage your suppliers') : t('Add a new supplier to get started.')}
+                  <DialogDescription className="text-base text-white/80">
+                    {editingClient ? t("Manage your suppliers") : t("Add a new supplier to get started.")}
                   </DialogDescription>
                 </div>
               </div>
@@ -696,138 +718,147 @@ export default function SuppliersPage() {
           </div>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="bg-card">
-              <div className="space-y-4 px-6 py-5">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="bg-gradient-to-b from-background to-muted/20">
+              <div className="space-y-3 px-6 py-3">
                 {duplicateNameAlert && (
                   <Alert
                     variant="destructive"
-                    className="rounded-2xl border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-100 [&>svg]:text-rose-600 dark:[&>svg]:text-rose-300"
+                    className="rounded-2xl border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-100 [&>svg]:text-rose-600"
                     data-testid="alert-duplicate-supplier-name"
                   >
                     <AlertCircle className="h-5 w-5" />
-                    <AlertTitle className="font-bold tracking-tight">
+                    <AlertTitle className="text-base tracking-tight">
                       {t("Supplier name already exists")}
                     </AlertTitle>
-                    <AlertDescription className="text-sm font-medium text-rose-700/90 dark:text-rose-200/90">
+                    <AlertDescription className="text-base text-rose-700/90 dark:text-rose-200/90">
                       {t("Please use a different name")}
                     </AlertDescription>
                   </Alert>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-[132px_1fr] gap-4">
-                  <div className="space-y-1.5">
-                    <FormLabel className="text-sm font-bold flex items-center gap-1.5">
-                      <Hash className="h-3.5 w-3.5 text-teal-600" />
-                      {t("Supplier Code")}
-                    </FormLabel>
-                    <div className="relative">
-                      <Input
-                        value={previewCode}
-                        readOnly
-                        disabled
-                        data-testid="input-supplier-code"
-                        className="h-11 rounded-xl border-border/70 bg-muted/60 text-base font-black font-mono tracking-wide pe-9"
-                      />
-                      <Lock className="absolute end-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                    </div>
+                <section className="rounded-2xl border border-border/60 bg-card/80 px-4 py-2.5 shadow-sm space-y-2.5">
+                  <div className="flex items-center gap-2 text-base text-orange-700 dark:text-orange-300">
+                    <Building2 className="h-4 w-4" />
+                    <span>{t("Name")}</span>
                   </div>
-
-                  <FormField control={form.control} name="name" render={({ field }) => (
-                    <FormItem className="space-y-1.5">
-                      <FormLabel className="text-sm font-bold flex items-center gap-1.5">
-                        <Building2 className="h-3.5 w-3.5 text-teal-600" />
-                        {t('Name')}
+                  <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-3">
+                    <div className="space-y-1.5">
+                      <FormLabel className="text-base flex items-center gap-1.5 text-muted-foreground">
+                        <Hash className="h-4 w-4 text-orange-500" />
+                        {t("Supplier Code")}
                       </FormLabel>
-                      <FormControl>
+                      <div className="relative">
                         <Input
-                          data-testid="input-supplier-name"
-                          placeholder={t('Supplier Name')}
-                          className={cn(
-                            "h-11 rounded-xl border-border/70 text-base font-semibold shadow-sm transition-colors",
-                            duplicateNameAlert && "border-rose-400 focus-visible:ring-rose-300",
-                          )}
-                          {...field}
-                          onChange={(e) => {
-                            field.onChange(e);
-                            if (duplicateNameAlert) {
-                              setDuplicateNameAlert(false);
-                              form.clearErrors("name");
-                            }
-                          }}
-                          onBlur={(e) => {
-                            field.onBlur();
-                            const value = e.target.value;
-                            if (isSupplierNameTaken(value, editingClient?.id)) {
-                              showDuplicateNameError();
-                            }
-                          }}
+                          value={previewCode}
+                          readOnly
+                          disabled
+                          data-testid="input-supplier-code"
+                          className="h-12 rounded-2xl border-border/70 bg-muted/50 text-lg tracking-wide pe-10 tabular-nums"
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
+                        <Lock className="absolute end-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      </div>
+                    </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField control={form.control} name="name" render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-base flex items-center gap-1.5">
+                          <Building2 className="h-4 w-4 text-orange-500" />
+                          {t("Name")}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            data-testid="input-supplier-name"
+                            placeholder={t("Supplier Name")}
+                            className={cn(
+                              "h-12 rounded-2xl border-border/70 text-lg shadow-sm transition-colors focus-visible:ring-orange-300",
+                              duplicateNameAlert && "border-rose-400 focus-visible:ring-rose-300",
+                            )}
+                            {...field}
+                            onChange={(e) => {
+                              field.onChange(e);
+                              if (duplicateNameAlert) {
+                                setDuplicateNameAlert(false);
+                                form.clearErrors("name");
+                              }
+                            }}
+                            onBlur={(e) => {
+                              field.onBlur();
+                              const value = e.target.value;
+                              if (isSupplierNameTaken(value, editingClient?.id)) {
+                                showDuplicateNameError();
+                              }
+                            }}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                  </div>
+                </section>
 
-                  <FormField control={form.control} name="contact" render={({ field }) => (
-                    <FormItem className="space-y-1.5">
-                      <FormLabel className="text-sm font-bold flex items-center gap-1.5">
-                        <Phone className="h-3.5 w-3.5 text-teal-600" />
-                        {t('Contact')}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          data-testid="input-supplier-contact"
-                          placeholder="0770-000-0000"
-                          className="h-11 rounded-xl border-border/70 text-base font-semibold shadow-sm"
-                          {...field}
-                          value={field.value ?? ""}
+                <section className="rounded-2xl border border-border/60 bg-card/80 px-4 py-2.5 shadow-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <FormField control={form.control} name="contact" render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-base flex items-center gap-1.5">
+                          <Phone className="h-4 w-4 text-orange-500" />
+                          {t("Contact")}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            data-testid="input-supplier-contact"
+                            placeholder="0770-000-0000"
+                            className="h-12 rounded-2xl border-border/70 text-lg shadow-sm"
+                            {...field}
+                            value={field.value ?? ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+
+                    <FormField control={form.control} name="address" render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-base flex items-center gap-1.5">
+                          <MapPin className="h-4 w-4 text-orange-500" />
+                          {t("Address")}
+                        </FormLabel>
+                        <AddressSearchSelect
+                          addresses={addresses}
+                          value={field.value || ""}
+                          onValueChange={field.onChange}
+                          placeholder={t("Select address...")}
+                          data-testid="select-supplier-address"
+                          inputClassName="h-12 rounded-2xl border-border/70 text-lg shadow-sm"
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                  </div>
+                </section>
 
-                  <FormField control={form.control} name="address" render={({ field }) => (
-                    <FormItem className="space-y-1.5">
-                      <FormLabel className="text-sm font-bold flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-teal-600" />
-                        {t('Address')}
-                      </FormLabel>
-                      <AddressSearchSelect
-                        addresses={addresses}
-                        value={field.value || ""}
-                        onValueChange={field.onChange}
-                        placeholder={t('Select address...')}
-                        data-testid="select-supplier-address"
-                        inputClassName="h-11 rounded-xl border-border/70 text-base font-semibold shadow-sm"
-                      />
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                </div>
-
-                <div className="rounded-2xl border border-teal-200/70 dark:border-teal-800/50 bg-teal-50/40 dark:bg-teal-950/20 p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-teal-700 dark:text-teal-300">
-                    <Wallet className="h-3.5 w-3.5" />
+                <section className="rounded-2xl border border-orange-200/80 dark:border-orange-900/40 bg-gradient-to-br from-orange-50/90 to-amber-50/50 dark:from-orange-950/30 dark:to-amber-950/10 px-4 py-2.5 space-y-2.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-base text-orange-800 dark:text-orange-200">
+                    <div className="w-8 h-8 rounded-xl bg-orange-500/15 flex items-center justify-center">
+                      <Wallet className="h-4 w-4 text-orange-600" />
+                    </div>
                     {t("Opening Balance")}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-[1fr_150px] gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-[1fr_160px] gap-3">
                     <div className="space-y-1.5">
-                      <FormLabel className="text-sm font-bold">{t("Amount")}</FormLabel>
+                      <FormLabel className="text-base">{t("Amount")}</FormLabel>
                       <AmountInput
                         currency={debtCurrency === "USD" ? "USD" : "IQD"}
                         value={openingAmountValue}
                         onChange={setOpeningAmount}
-                        className="h-11 rounded-xl text-base font-semibold"
+                        className="h-12 rounded-2xl text-lg"
                         placeholder={formatAmountInput(0, debtCurrency)}
                         data-testid="input-supplier-opening-balance"
                       />
                     </div>
                     <FormField control={form.control} name="oldDebtCurrency" render={({ field }) => (
                       <FormItem className="space-y-1.5">
-                        <FormLabel className="text-sm font-bold">{t("Currency")}</FormLabel>
+                        <FormLabel className="text-base">{t("Currency")}</FormLabel>
                         <Select
                           value={field.value || debtCurrency}
                           onValueChange={(code) => {
@@ -838,7 +869,7 @@ export default function SuppliersPage() {
                           <FormControl>
                             <SelectTrigger
                               className={cn(
-                                "h-11 rounded-xl font-bold",
+                                "h-12 rounded-2xl text-base",
                                 selectedDebtCurrency?.color.border,
                                 selectedDebtCurrency?.color.bg,
                                 selectedDebtCurrency?.color.text,
@@ -854,12 +885,12 @@ export default function SuppliersPage() {
                               const localized = lang === "ar" ? c.nameAr : lang === "ckb" ? c.nameKu : lang === "tr" ? c.nameTr : c.nameEn;
                               return (
                                 <SelectItem key={c.code} value={c.code}>
-                                  <span className="flex items-center gap-2">
-                                    <span className={`w-6 h-6 rounded-full ${c.color.badge} text-white text-[10px] font-black flex items-center justify-center`}>
+                                  <span className="flex items-center gap-2 text-base">
+                                    <span className={`w-6 h-6 rounded-full ${c.color.badge} text-white text-[10px] flex items-center justify-center`}>
                                       {c.symbol}
                                     </span>
-                                    <span className="font-bold">{c.code}</span>
-                                    <span className="text-xs text-muted-foreground">{localized}</span>
+                                    <span>{c.code}</span>
+                                    <span className="text-sm text-muted-foreground">{localized}</span>
                                   </span>
                                 </SelectItem>
                               );
@@ -870,9 +901,9 @@ export default function SuppliersPage() {
                       </FormItem>
                     )} />
                   </div>
-                </div>
+                </section>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-muted/30 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card px-4 py-2 shadow-sm">
                   <FormField control={form.control} name="hidden" render={({ field }) => (
                     <FormItem className="flex items-center gap-3 space-y-0">
                       <FormControl>
@@ -883,44 +914,43 @@ export default function SuppliersPage() {
                           className="h-5 w-5"
                         />
                       </FormControl>
-                      <FormLabel className="text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                      <FormLabel className="text-base flex items-center gap-1.5 cursor-pointer">
                         <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        {t('Hide')}
+                        {t("Hide")}
                       </FormLabel>
                     </FormItem>
                   )} />
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
-                    className="h-9 gap-1.5 rounded-xl text-sm font-semibold"
+                    className="h-11 gap-2 rounded-2xl text-base px-4 border-orange-200 text-orange-700 hover:bg-orange-50"
                     onClick={() => { setAddrEditId(null); setAddrName(""); setAddrDialogOpen(true); }}
                     data-testid="button-manage-supplier-addresses"
                   >
                     <IconAddress className="h-4 w-4" />
-                    {t('Address')}
+                    {t("Address")}
                   </Button>
                 </div>
               </div>
 
-              <DialogFooter className="gap-2 border-t border-border/60 bg-muted/20 px-6 py-4 sm:space-x-0">
+              <DialogFooter className="gap-2 border-t border-border/60 bg-muted/30 px-6 py-2.5 sm:space-x-0">
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  className="h-11 rounded-2xl text-base px-5"
                   onClick={closeFormDialog}
                   data-testid="button-reset-form"
                 >
-                  {t('Cancel')}
+                  {t("Cancel")}
                 </Button>
                 <Button
                   type="submit"
                   disabled={isSaving}
-                  className={cn("rounded-xl min-w-[120px] font-bold")}
+                  className="h-11 rounded-2xl min-w-[140px] text-base bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md"
                   data-testid="button-save-supplier"
                 >
                   {isSaving ? <Loader2 className="w-5 h-5 animate-spin me-2" /> : null}
-                  {editingClient ? t('Update') : t('Save')}
+                  {editingClient ? t("Update") : t("Save")}
                 </Button>
               </DialogFooter>
             </form>
@@ -928,54 +958,10 @@ export default function SuppliersPage() {
         </DialogContent>
       </Dialog>
 
-      <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
-        <Card className="rounded-2xl border-border/60 shadow-sm">
-          <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('Total Suppliers')}</CardTitle>
-            <IconSupplierList className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{suppliers.length}</div>
-          </CardContent>
-        </Card>
-        {openingTotalsByCurrency.length === 0 ? (
-          <Card className="rounded-2xl border-border/60 shadow-sm md:col-span-1 xl:col-span-3">
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium">{t("Total Opening Balances")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-[16px] font-bold text-muted-foreground">—</div>
-            </CardContent>
-          </Card>
-        ) : (
-          openingTotalsByCurrency.map(({ currency, amount }) => {
-            const meta = getCurrencyMeta(currency);
-            const opt = CURRENCY_OPTIONS.find((c) => c.code === currency);
-            return (
-              <Card key={currency} className="rounded-2xl border-border/60 shadow-sm overflow-hidden">
-                <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">
-                    {t("Total Opening Balances")} ({currency})
-                  </CardTitle>
-                  <span className={`w-7 h-7 rounded-full ${opt?.color.badge || "bg-slate-500"} text-white text-[11px] font-black flex items-center justify-center`}>
-                    {opt?.symbol || meta.symbol}
-                  </span>
-                </CardHeader>
-                <CardContent>
-                  <div className={cn("text-[16px] font-extrabold leading-none tracking-tight", opt?.color.text)}>
-                    {formatAmount(amount, currency)} {currency}
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })
-        )}
-      </div>
-
-      <Card className="border-border/50 shadow-sm">
-        <CardHeader className="pb-2 pt-3 px-4">
+      <Card className="rounded-3xl border-border/50 shadow-md overflow-hidden">
+        <CardHeader className="pb-2 pt-2.5 px-5 border-b border-border/40 bg-gradient-to-l from-orange-50/60 to-transparent dark:from-orange-950/20">
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex-1 min-w-[240px] max-w-md">
+            <div className="flex-1 min-w-[260px] max-w-lg">
               <SearchableCombobox
                 value={selectedSupplierId}
                 onValueChange={(val) => {
@@ -989,43 +975,49 @@ export default function SuppliersPage() {
                 allowClear
                 clearLabel={t("All Suppliers")}
                 icon={Building2}
-                accent="emerald"
+                accent="amber"
                 data-testid="input-search-suppliers"
               />
             </div>
             <div className="flex items-center gap-3">
-              <div className="text-sm text-muted-foreground font-medium">
-                {filtered.length} {t('Total Suppliers')}
-              </div>
-              <Button variant="outline" size="sm" onClick={handlePrint} className="gap-1.5" data-testid="button-print-suppliers">
+              <Badge variant="secondary" className="h-10 px-3 rounded-xl text-base bg-orange-100 text-orange-800 dark:bg-orange-950/50 dark:text-orange-200">
+                {filtered.length} {t("Total Suppliers")}
+              </Badge>
+              <Button variant="outline" className="h-11 gap-2 rounded-2xl text-base" onClick={handlePrint} data-testid="button-print-suppliers">
                 <Printer className="h-5 w-5" />
-                {t('Print')}
+                {t("Print")}
               </Button>
             </div>
           </div>
         </CardHeader>
-        <CardContent className="px-4 pb-3">
+        <CardContent className="px-0 pb-0">
           {isLoading ? (
-            <div className="flex items-center justify-center py-8"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
+            <div className="flex items-center justify-center py-16"><Loader2 className="h-8 w-8 animate-spin text-orange-500" /></div>
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-center text-muted-foreground">
-              <div className="bg-muted/50 p-4 rounded-full mb-4"><IconSupplierList className="w-10 h-10" /></div>
-              <h3 className="font-semibold text-lg">{t('No suppliers found')}</h3>
-              <p>{t('Add a new supplier to get started.')}</p>
+            <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
+              <div className="bg-orange-50 dark:bg-orange-950/30 p-5 rounded-3xl mb-4 ring-1 ring-orange-200/60">
+                <IconSupplierList className="w-12 h-12 text-orange-500" />
+              </div>
+              <h3 className="text-xl mb-1">{t("No suppliers found")}</h3>
+              <p className="text-base">{t("Add a new supplier to get started.")}</p>
+              <Button className="mt-5 h-11 rounded-2xl text-base bg-orange-500 hover:bg-orange-600" onClick={openCreateDialog}>
+                <Plus className="h-5 w-5 me-2" />
+                {t("Add New Supplier")}
+              </Button>
             </div>
           ) : (
             <>
-              <div className="rounded-md border">
+              <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-muted/40 hover:bg-muted/40">
-                      <TableHead className="font-bold text-sm">{t("Supplier Code")}</TableHead>
-                      <TableHead className="font-bold text-sm">{t('Name')}</TableHead>
-                      <TableHead className="font-bold text-sm">{t('Contact')}</TableHead>
-                      <TableHead className="font-bold text-sm">{t('Address')}</TableHead>
-                      <TableHead className="text-right font-bold text-sm">{t("Opening Balance")}</TableHead>
-                      <TableHead className="text-center font-bold text-sm">{t('Hide')}</TableHead>
-                      <TableHead className="text-right font-bold text-sm">{t('Actions')}</TableHead>
+                    <TableRow className="bg-muted/50 hover:bg-muted/50 border-b border-border/60">
+                      <TableHead className="text-base py-2.5 ps-5">{t("Supplier Code")}</TableHead>
+                      <TableHead className="text-base py-2.5">{t("Name")}</TableHead>
+                      <TableHead className="text-base py-2.5">{t("Contact")}</TableHead>
+                      <TableHead className="text-base py-2.5">{t("Address")}</TableHead>
+                      <TableHead className="text-end text-base py-2.5">{t("Opening Balance")}</TableHead>
+                      <TableHead className="text-center text-base py-2.5">{t("Hide")}</TableHead>
+                      <TableHead className="text-end text-base py-2.5 pe-5">{t("Actions")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -1033,71 +1025,82 @@ export default function SuppliersPage() {
                       const opening = openingBalanceOf(client, defaultCurrency.code || "IQD");
                       const openingOpt = CURRENCY_OPTIONS.find((c) => c.code === opening.currency);
                       return (
-                      <TableRow key={client.id} data-testid={`row-supplier-${client.id}`} className={editingClient?.id === client.id ? "bg-primary/5 ring-1 ring-primary/20" : ""}>
-                        <TableCell className="font-black font-mono text-sm tracking-wide">
-                          {String((client as any).code || client.id)}
-                        </TableCell>
-                        <TableCell className="font-bold text-sm">{client.name}</TableCell>
-                        <TableCell className="font-bold text-sm">{client.contact || '-'}</TableCell>
-                        <TableCell className="font-bold text-sm">
-                          {client.address ? (
-                            <Badge variant="outline" className="gap-1 font-bold">
-                              <IconAddress className="h-3 w-3" />
-                              {client.address}
-                            </Badge>
-                          ) : '-'}
-                        </TableCell>
-                        <TableCell className="text-right font-bold font-mono text-sm">
-                          {opening.amount ? (
-                            <span className={cn("inline-flex items-center gap-1.5", openingOpt?.color.text)}>
-                              <span className={`w-5 h-5 rounded-full ${openingOpt?.color.badge || "bg-slate-500"} text-white text-[9px] font-black flex items-center justify-center`}>
-                                {openingOpt?.symbol || getCurrencyMeta(opening.currency).symbol}
-                              </span>
-                              {formatAmount(opening.amount, opening.currency)} {opening.currency}
+                        <TableRow
+                          key={client.id}
+                          data-testid={`row-supplier-${client.id}`}
+                          className={cn(
+                            "border-b border-border/40 transition-colors hover:bg-orange-50/40 dark:hover:bg-orange-950/20",
+                            editingClient?.id === client.id && "bg-orange-50/70 dark:bg-orange-950/30",
+                          )}
+                        >
+                          <TableCell className="ps-5 py-2">
+                            <span className="inline-flex items-center h-8 px-3 rounded-xl bg-orange-100/80 dark:bg-orange-950/40 text-orange-800 dark:text-orange-200 text-base tabular-nums">
+                              {String((client as any).code || client.id)}
                             </span>
-                          ) : (
-                            <span className="text-muted-foreground">—</span>
-                          )}
-                        </TableCell>
-                        <TableCell className="text-center">
-                          {client.hidden ? (
-                            <Badge variant="destructive" className="gap-1 text-xs font-bold">
-                              <EyeOff className="h-3 w-3" />
-                              {t('Hide')}
-                            </Badge>
-                          ) : (
-                            <span className="text-muted-foreground">-</span>
-                          )}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-1">
-                            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" onClick={() => startEdit(client)} data-testid={`button-edit-supplier-${client.id}`}>
-                              <Pencil className="h-4 w-4" />
-                            </Button>
-                            <AlertDialog>
-                              <AlertDialogTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl text-destructive hover:text-destructive" data-testid={`button-delete-supplier-${client.id}`}>
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </AlertDialogTrigger>
-                              <AlertDialogContent>
-                                <AlertDialogHeader>
-                                  <AlertDialogTitle>{t('Delete Supplier')}</AlertDialogTitle>
-                                  <AlertDialogDescription>
-                                    {t('Are you sure you want to delete this supplier?')} ({client.name})
-                                  </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                  <AlertDialogCancel>{t('Cancel')}</AlertDialogCancel>
-                                  <AlertDialogAction onClick={() => handleDelete(client.id)} data-testid={`button-confirm-delete-supplier-${client.id}`}>
-                                    {t('Delete')}
-                                  </AlertDialogAction>
-                                </AlertDialogFooter>
-                              </AlertDialogContent>
-                            </AlertDialog>
-                          </div>
-                        </TableCell>
-                      </TableRow>
+                          </TableCell>
+                          <TableCell className="text-base py-2">{client.name}</TableCell>
+                          <TableCell className="text-base py-2 tabular-nums">{client.contact || "—"}</TableCell>
+                          <TableCell className="py-2">
+                            {client.address ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-muted/40 px-2.5 py-1 text-base">
+                                <MapPin className="h-3.5 w-3.5 text-orange-500" />
+                                {client.address}
+                              </span>
+                            ) : (
+                              <span className="text-muted-foreground text-base">—</span>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-end py-2">
+                            {opening.amount ? (
+                              <span className={cn("inline-flex items-center gap-2 text-base tabular-nums", openingOpt?.color.text)}>
+                                <span className={`w-6 h-6 rounded-full ${openingOpt?.color.badge || "bg-slate-500"} text-white text-[10px] flex items-center justify-center`}>
+                                  {openingOpt?.symbol || getCurrencyMeta(opening.currency).symbol}
+                                </span>
+                                {formatAmount(opening.amount, opening.currency)} {opening.currency}
+                              </span>
+                            ) : (
+                              <span className="text-muted-foreground text-base">—</span>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-center py-2">
+                            {client.hidden ? (
+                              <Badge variant="destructive" className="gap-1 text-sm rounded-lg px-2.5 py-1">
+                                <EyeOff className="h-3.5 w-3.5" />
+                                {t("Hide")}
+                              </Badge>
+                            ) : (
+                              <span className="text-muted-foreground text-base">—</span>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-end pe-5 py-2">
+                            <div className="flex items-center justify-end gap-1">
+                              <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-orange-100 hover:text-orange-700" onClick={() => startEdit(client)} data-testid={`button-edit-supplier-${client.id}`}>
+                                <Pencil className="h-5 w-5" />
+                              </Button>
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl text-destructive hover:text-destructive hover:bg-rose-50" data-testid={`button-delete-supplier-${client.id}`}>
+                                    <Trash2 className="h-5 w-5" />
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent className="suppliers-rubik-page rounded-3xl">
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle className="text-xl">{t("Delete Supplier")}</AlertDialogTitle>
+                                    <AlertDialogDescription className="text-base">
+                                      {t("Are you sure you want to delete this supplier?")} ({client.name})
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel className="rounded-2xl h-11 text-base">{t("Cancel")}</AlertDialogCancel>
+                                    <AlertDialogAction className="rounded-2xl h-11 text-base" onClick={() => handleDelete(client.id)} data-testid={`button-confirm-delete-supplier-${client.id}`}>
+                                      {t("Delete")}
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            </div>
+                          </TableCell>
+                        </TableRow>
                       );
                     })}
                   </TableBody>
@@ -1105,35 +1108,40 @@ export default function SuppliersPage() {
               </div>
 
               {totalPages > 1 && (
-                <div className="flex items-center justify-between pt-4">
-                  <div className="text-sm text-muted-foreground">
-                    {t('Page')} {safePage} / {totalPages}
+                <div className="flex items-center justify-between px-5 py-2.5 border-t border-border/40">
+                  <div className="text-base text-muted-foreground">
+                    {t("Page")} {safePage} / {totalPages}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <Button
                       variant="outline"
                       size="sm"
+                      className="h-10 w-10 rounded-xl"
                       disabled={safePage <= 1}
                       onClick={() => setCurrentPage(safePage - 1)}
                       data-testid="button-prev-page"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </Button>
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                      <Button
-                        key={page}
-                        variant={page === safePage ? "default" : "outline"}
-                        size="sm"
-                        className="min-w-[36px]"
-                        onClick={() => setCurrentPage(page)}
-                        data-testid={`button-page-${page}`}
-                      >
-                        {page}
-                      </Button>
-                    ))}
+                    {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+                      const page = totalPages <= 7 ? i + 1 : safePage <= 4 ? i + 1 : safePage >= totalPages - 3 ? totalPages - 6 + i : safePage - 3 + i;
+                      return (
+                        <Button
+                          key={page}
+                          variant={page === safePage ? "default" : "outline"}
+                          size="sm"
+                          className={cn("h-10 min-w-[40px] rounded-xl text-base", page === safePage && "bg-orange-500 hover:bg-orange-600 border-transparent")}
+                          onClick={() => setCurrentPage(page)}
+                          data-testid={`button-page-${page}`}
+                        >
+                          {page}
+                        </Button>
+                      );
+                    })}
                     <Button
                       variant="outline"
                       size="sm"
+                      className="h-10 w-10 rounded-xl"
                       disabled={safePage >= totalPages}
                       onClick={() => setCurrentPage(safePage + 1)}
                       data-testid="button-next-page"
