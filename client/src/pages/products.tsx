@@ -498,7 +498,7 @@ export default function ProductsPage() {
 
   return (
     <TooltipProvider>
-      <div className="space-y-5 p-1">
+      <div className="products-rubik-form space-y-5 p-1">
 
         {/* Back */}
         <Link href="/material-management" data-testid="link-back-material">
@@ -695,7 +695,7 @@ export default function ProductsPage() {
         {/* ── Product Dialog ── */}
         <Dialog open={formOpen} onOpenChange={(open) => { if (!open) cancelEdit(); else setFormOpen(true); }}>
           <DialogContent
-            className="!max-w-[96vw] w-[96vw] max-h-[92vh] overflow-y-auto !px-4 !py-2 !gap-1"
+            className="products-rubik-form !max-w-[96vw] w-[96vw] max-h-[92vh] overflow-y-auto !px-4 !py-2 !gap-1"
             style={{ paddingTop: 8, paddingBottom: 8, rowGap: 6 }}
           >
             <DialogHeader className="pb-0">
