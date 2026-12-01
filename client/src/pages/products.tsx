@@ -570,7 +570,7 @@ export default function ProductsPage() {
             <div className="relative">
               <Shuffle className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               <Input
-                className="ps-9 pe-9 h-10 rounded-xl border-border/60 bg-background text-sm font-mono"
+                className="ps-9 pe-9 h-10 rounded-xl border-border/60 bg-background text-sm"
                 placeholder={t("Barcode")}
                 value={searchBarcode}
                 onChange={(e) => { setSearchBarcode(e.target.value); setCurrentPage(1); }}
@@ -721,7 +721,7 @@ export default function ProductsPage() {
                       <FormItem className="space-y-1">
                         <FormLabel className="font-bold text-sm">{t("Barcode")}</FormLabel>
                         <div className="flex gap-1">
-                          <FormControl><Input placeholder="SCAN-123" className="h-10 font-mono text-sm" {...field} data-testid="input-barcode" /></FormControl>
+                          <FormControl><Input placeholder="SCAN-123" className="h-10 text-sm tabular-nums" {...field} data-testid="input-barcode" /></FormControl>
                           <Button type="button" variant="outline" size="icon" className="h-10 w-10 shrink-0" onClick={generateRandomBarcode} title={t("Generate")} data-testid="button-generate-barcode">
                             <Shuffle className="w-3.5 h-3.5" />
                           </Button>
@@ -768,7 +768,7 @@ export default function ProductsPage() {
                           readOnly
                           disabled
                           data-testid="input-product-code"
-                          className="h-10 rounded-xl border-border/70 bg-muted/60 text-sm font-black font-mono tracking-wide pe-9"
+                          className="h-10 rounded-xl border-border/70 bg-muted/60 text-sm font-black tracking-wide pe-9 tabular-nums"
                         />
                         <Lock className="absolute end-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                       </div>
@@ -1462,7 +1462,7 @@ export default function ProductsPage() {
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
+                <div className="products-crud-table overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-muted/40 hover:bg-muted/40 border-b border-border/60">
@@ -1496,7 +1496,7 @@ export default function ProductsPage() {
                               )}
                               <div className="min-w-0">
                                 <div className="font-bold text-sm leading-tight truncate max-w-[240px]">{getProductName(product)}</div>
-                                <div className="font-mono text-xs text-muted-foreground mt-0.5">{product.barcode}</div>
+                                <div className="text-xs text-muted-foreground mt-0.5 tabular-nums">{product.barcode}</div>
                               </div>
                             </div>
                           </TableCell>
@@ -1529,28 +1529,28 @@ export default function ProductsPage() {
                           {/* Sell Price IQD (big / small) */}
                           <TableCell className="text-end">
                             <div className="space-y-0.5">
-                              <div className="text-xs font-bold font-mono">{formatNumber(product.bigUnitPriceIqd ?? 0, "IQD")} IQD</div>
-                              <div className="text-xs font-bold text-muted-foreground font-mono">{formatNumber(product.smallUnitPriceIqd ?? 0, "IQD")} IQD</div>
+                              <div className="text-xs font-bold tabular-nums">{formatNumber(product.bigUnitPriceIqd ?? 0, "IQD")} IQD</div>
+                              <div className="text-xs font-bold text-muted-foreground tabular-nums">{formatNumber(product.smallUnitPriceIqd ?? 0, "IQD")} IQD</div>
                             </div>
                           </TableCell>
 
                           {/* Sell Price USD (big / small) */}
                           <TableCell className="text-end">
                             <div className="space-y-0.5">
-                              <div className="text-xs font-bold font-mono">${formatNumber(product.bigUnitPriceUsd ?? 0, "USD")}</div>
-                              <div className="text-xs font-bold text-muted-foreground font-mono">${formatNumber(product.smallUnitPriceUsd ?? 0, "USD")}</div>
+                              <div className="text-xs font-bold tabular-nums">${formatNumber(product.bigUnitPriceUsd ?? 0, "USD")}</div>
+                              <div className="text-xs font-bold text-muted-foreground tabular-nums">${formatNumber(product.smallUnitPriceUsd ?? 0, "USD")}</div>
                             </div>
                           </TableCell>
 
                           {/* Cost Price (big / small) — IQD + USD */}
                           <TableCell className="text-end">
                             <div className="space-y-0.5">
-                              <div className="text-xs font-bold font-mono">
+                              <div className="text-xs font-bold tabular-nums">
                                 {formatNumber(product.bigUnitBuyPriceIqd ?? 0, "IQD")} IQD
                                 <span className="text-muted-foreground mx-1">/</span>
                                 ${formatNumber(product.bigUnitBuyPriceUsd ?? 0, "USD")}
                               </div>
-                              <div className="text-xs font-bold text-muted-foreground font-mono">
+                              <div className="text-xs font-bold text-muted-foreground tabular-nums">
                                 {formatNumber(product.smallUnitBuyPriceIqd ?? 0, "IQD")} IQD
                                 <span className="mx-1">/</span>
                                 ${formatNumber(product.smallUnitBuyPriceUsd ?? 0, "USD")}
@@ -1560,7 +1560,7 @@ export default function ProductsPage() {
 
                           {/* Weight */}
                           <TableCell className="text-center">
-                            <span className="text-xs font-mono font-bold">{product.weight} kg</span>
+                            <span className="text-xs font-bold tabular-nums">{product.weight} kg</span>
                           </TableCell>
 
                           {/* Flags: favorite / hidden / hasScale */}

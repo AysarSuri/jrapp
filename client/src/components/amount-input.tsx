@@ -61,7 +61,7 @@ export const AmountInput = React.forwardRef<HTMLInputElement, AmountInputProps>(
             onBlur?.(e);
           }}
           className={cn(
-            "h-9 text-sm font-mono text-right tabular-nums",
+            "h-9 text-sm text-right tabular-nums",
             showCurrencyHint && "pr-12",
             className,
           )}
