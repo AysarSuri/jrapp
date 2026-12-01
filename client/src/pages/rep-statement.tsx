@@ -327,7 +327,7 @@ export default function RepStatementPage() {
     setDeleteEntry(null);
   };
 
-  const fontLink = `<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">`;
+  const fontLink = `<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">`;
 
   const handlePrint = () => {
     if (!statement || !entriesWithBalance.length) return;
@@ -338,15 +338,15 @@ export default function RepStatementPage() {
 
     const rows = entriesWithBalance.map((entry, i) => `
       <tr>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${i + 1}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${formatDate(entry.date)}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-weight:700;font-size:9pt;">${entry.reference || "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${i + 1}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${formatDate(entry.date)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-weight:700;font-size:9pt;">${entry.reference || "-"}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;">${entry.time}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:600;">${typeLabel(entry.type)}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;">${entry.description || "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#dc2626;font-size:9pt;">${entry.debit > 0 ? fmt(entry.debit) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#16a34a;font-size:9pt;">${entry.credit > 0 ? fmt(entry.credit) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:800;color:#1e40af;font-size:9pt;">${fmt(entry.balance)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#dc2626;font-size:9pt;">${entry.debit > 0 ? fmt(entry.debit) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#16a34a;font-size:9pt;">${entry.credit > 0 ? fmt(entry.credit) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:800;color:#1e40af;font-size:9pt;">${fmt(entry.balance)}</td>
       </tr>
     `).join("");
 
@@ -358,9 +358,9 @@ export default function RepStatementPage() {
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;">-</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:700;color:#1e40af;">${t('Opening Balance')}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:700;">${t('Opening Balance')}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#dc2626;font-size:9pt;">${openingBalance > 0 ? fmt(openingBalance) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#16a34a;font-size:9pt;">${openingBalance < 0 ? fmt(Math.abs(openingBalance)) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:800;color:#1e40af;font-size:9pt;">${fmt(openingBalance)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#dc2626;font-size:9pt;">${openingBalance > 0 ? fmt(openingBalance) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#16a34a;font-size:9pt;">${openingBalance < 0 ? fmt(Math.abs(openingBalance)) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:800;color:#1e40af;font-size:9pt;">${fmt(openingBalance)}</td>
       </tr>
     ` : "";
 
@@ -374,7 +374,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 landscape; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -426,9 +426,9 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="6" style="padding:8px;font-size:10pt;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:${numAlign};">${fmt(totalDebit)}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#16a34a;text-align:${numAlign};">${fmt(totalCredit)}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#1e40af;text-align:${numAlign};">${fmt(finalBalance)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:${numAlign};">${fmt(totalDebit)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#16a34a;text-align:${numAlign};">${fmt(totalCredit)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#1e40af;text-align:${numAlign};">${fmt(finalBalance)}</td>
             </tr>
           </tbody>
         </table>
@@ -479,7 +479,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
         </style>
       </head>
@@ -515,7 +515,7 @@ export default function RepStatementPage() {
             <div style="background:#eff6ff;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#1e40af;">
               <span>${t("Opening Balance")}</span>
               <span style="display:flex;align-items:center;">
-                <span style="font-family:monospace;font-size:10pt;font-weight:900;min-width:100px;text-align:left;">${fmt(openingBalance)}</span>
+                <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:900;min-width:100px;text-align:left;">${fmt(openingBalance)}</span>
                 <span style="width:40px;"></span>
                 <span style="color:#64748b;font-size:9pt;font-weight:700;white-space:nowrap;min-width:140px;text-align:left;">${t("Cumulative Balance")}: ${fmt(openingBalance)}</span>
               </span>
@@ -555,22 +555,22 @@ export default function RepStatementPage() {
                       ${items.map((item: any) => `
                         <tr style="color:${isReturn ? '#dc2626' : 'inherit'};">
                           <td style="padding:3px 6px;border-bottom:1px solid #f1f5f9;width:45%;">${item.productName || "-"}</td>
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:monospace;width:50px;">${item.quantity || "0"}</td>
-                          ${hasGift ? `<td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:monospace;width:45px;">${item.gift || "0"}</td>` : ""}
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:monospace;width:65px;">${fmt(parseFloat(item.price || "0"))}</td>
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:monospace;font-weight:700;width:70px;">${fmt(parseFloat(item.amount || "0"))}</td>
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:'Rubik',sans-serif;width:50px;">${item.quantity || "0"}</td>
+                          ${hasGift ? `<td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:'Rubik',sans-serif;width:45px;">${item.gift || "0"}</td>` : ""}
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:'Rubik',sans-serif;width:65px;">${fmt(parseFloat(item.price || "0"))}</td>
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;width:70px;">${fmt(parseFloat(item.amount || "0"))}</td>
                           <td style="padding:3px 6px;border-bottom:1px solid #f1f5f9;"></td>
                         </tr>
                       `).join("")}
                       <tr style="background:#f8fafc;font-weight:700;font-size:9pt;">
                         <td colspan="${colCount + 1}" style="padding:4px 6px;">
                           <div style="display:flex;align-items:center;gap:36px;direction:ltr;">
-                            <span style="color:#64748b;white-space:nowrap;">${t("Cumulative Balance")}: <span style="font-family:monospace;">${fmt(entry.cumBalance)}</span></span>
-                            <span style="color:${isReturn ? '#dc2626' : '#2563eb'};font-family:monospace;">${remaining > 0 ? `${t("Remaining")}: ${fmt(remaining)}` : ""}</span>
-                            ${!isReturn && discount > 0 ? `<span style="color:#d97706;">${t("Discount")}: <span style="font-family:monospace;">${fmt(discount)}</span></span>` : ""}
-                            ${!isReturn && amountPaid > 0 ? `<span style="color:#16a34a;">${t("Amount Received")}: <span style="font-family:monospace;">${fmt(amountPaid)}</span></span>` : ""}
-                            ${isReturn && amountPaid > 0 ? `<span style="color:#dc2626;">${t("Amount Paid")}: <span style="font-family:monospace;">${fmt(amountPaid)}</span></span>` : ""}
-                            <span style="color:${isReturn ? '#dc2626' : '#64748b'};">${t("Total")}: <span style="font-family:monospace;">${fmt(entry.debit || entry.credit)}</span></span>
+                            <span style="color:#64748b;white-space:nowrap;">${t("Cumulative Balance")}: <span style="font-family:'Rubik',sans-serif;">${fmt(entry.cumBalance)}</span></span>
+                            <span style="color:${isReturn ? '#dc2626' : '#2563eb'};font-family:'Rubik',sans-serif;">${remaining > 0 ? `${t("Remaining")}: ${fmt(remaining)}` : ""}</span>
+                            ${!isReturn && discount > 0 ? `<span style="color:#d97706;">${t("Discount")}: <span style="font-family:'Rubik',sans-serif;">${fmt(discount)}</span></span>` : ""}
+                            ${!isReturn && amountPaid > 0 ? `<span style="color:#16a34a;">${t("Amount Received")}: <span style="font-family:'Rubik',sans-serif;">${fmt(amountPaid)}</span></span>` : ""}
+                            ${isReturn && amountPaid > 0 ? `<span style="color:#dc2626;">${t("Amount Paid")}: <span style="font-family:'Rubik',sans-serif;">${fmt(amountPaid)}</span></span>` : ""}
+                            <span style="color:${isReturn ? '#dc2626' : '#64748b'};">${t("Total")}: <span style="font-family:'Rubik',sans-serif;">${fmt(entry.debit || entry.credit)}</span></span>
                           </div>
                         </td>
                       </tr>
@@ -586,7 +586,7 @@ export default function RepStatementPage() {
                   <div style="background:#f0fdf4;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#16a34a;">
                     <span>${seqNum}. ${t("Agent Payment")} &nbsp;&nbsp; ${t("Invoice Number")}: ${entry.reference || "-"} &nbsp;&nbsp; ${t("Date")}: ${formatDate(entry.date)}${entry.description ? ` &nbsp;&nbsp; ${entry.description}` : ""}</span>
                     <span style="display:flex;align-items:center;">
-                      <span style="font-family:monospace;font-size:10pt;font-weight:700;min-width:100px;text-align:left;">${fmt(entry.credit)}</span>
+                      <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:700;min-width:100px;text-align:left;">${fmt(entry.credit)}</span>
                       <span style="width:40px;"></span>
                       <span style="color:#64748b;font-size:10pt;font-weight:700;white-space:nowrap;min-width:140px;text-align:left;">${t("Cumulative Balance")}: ${fmt(entry.cumBalance)}</span>
                     </span>
@@ -634,9 +634,9 @@ export default function RepStatementPage() {
 
     const rows = repProducts.map((p: any, i: number) => `
       <tr>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${i + 1}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${i + 1}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:600;">${p.productName}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:600;">${p.productCode}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:600;">${p.productCode}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;font-weight:600;">${p.remainingBig} ${resolveUnitName(p.bigUnit, unitsList || [])}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;font-weight:600;">${p.remainingSmall} ${resolveUnitName(p.smallUnit, unitsList || [])}</td>
       </tr>
@@ -652,7 +652,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -774,20 +774,20 @@ export default function RepStatementPage() {
 
     const rows = repSalesByProduct.map((p: any, i: number) => `
       <tr>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${i + 1}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${i + 1}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:600;">${p.productName}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:600;">${p.productCode}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:600;">${p.productCode}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;font-weight:600;">${p.unit}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;">${p.totalQuantity}</td>
-        ${hasSalesGiftPrint ? `<td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${p.totalGift || 0}</td>` : ""}
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:8pt;">${(p.invoiceNumbers || []).join(" , ")}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnQuantity || 0}</td>
-        ${hasReturnGiftPrint ? `<td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;color:#dc2626;">${p.returnGift || 0}</td>` : ""}
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:8pt;color:#dc2626;">${(p.returnNumbers || []).join(" , ")}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;color:#1e40af;">${p.totalAmountUsd ? usd(p.totalAmountUsd) : "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;color:#1e40af;">${p.totalAmountIqd ? fmtIqd(p.totalAmountIqd) : "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnAmountUsd ? usd(p.returnAmountUsd) : "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnAmountIqd ? fmtIqd(p.returnAmountIqd) : "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;">${p.totalQuantity}</td>
+        ${hasSalesGiftPrint ? `<td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${p.totalGift || 0}</td>` : ""}
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:8pt;">${(p.invoiceNumbers || []).join(" , ")}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnQuantity || 0}</td>
+        ${hasReturnGiftPrint ? `<td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;color:#dc2626;">${p.returnGift || 0}</td>` : ""}
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:8pt;color:#dc2626;">${(p.returnNumbers || []).join(" , ")}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;color:#1e40af;">${p.totalAmountUsd ? usd(p.totalAmountUsd) : "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;color:#1e40af;">${p.totalAmountIqd ? fmtIqd(p.totalAmountIqd) : "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnAmountUsd ? usd(p.returnAmountUsd) : "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;font-weight:700;color:#dc2626;">${p.returnAmountIqd ? fmtIqd(p.returnAmountIqd) : "-"}</td>
       </tr>
     `).join("");
 
@@ -801,7 +801,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 landscape; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -847,16 +847,16 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:10pt;text-align:${isRtl ? "right" : "left"};">${t("Total Products")}: ${repSalesByProduct.length}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;text-align:center;">${repSalesByProduct.reduce((s: number, p: any) => s + p.totalQuantity, 0)}</td>
-              ${hasSalesGiftPrint ? `<td style="padding:8px;font-size:10pt;font-family:monospace;text-align:center;">${grandTotalGiftPrint}</td>` : ""}
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;text-align:center;">${repSalesByProduct.reduce((s: number, p: any) => s + p.totalQuantity, 0)}</td>
+              ${hasSalesGiftPrint ? `<td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;text-align:center;">${grandTotalGiftPrint}</td>` : ""}
               <td style="padding:8px;"></td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:center;">${grandRetQtyPrint}</td>
-              ${hasReturnGiftPrint ? `<td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:center;">${grandRetGiftPrint}</td>` : ""}
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:center;">${grandRetQtyPrint}</td>
+              ${hasReturnGiftPrint ? `<td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:center;">${grandRetGiftPrint}</td>` : ""}
               <td style="padding:8px;"></td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#1e40af;text-align:center;">${grandTotalUsd ? usd(grandTotalUsd) : "-"}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#1e40af;text-align:center;">${grandTotalIqd ? fmtIqd(grandTotalIqd) : "-"}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:center;">${grandRetUsdPrint ? usd(grandRetUsdPrint) : "-"}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:center;">${grandRetIqdPrint ? fmtIqd(grandRetIqdPrint) : "-"}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#1e40af;text-align:center;">${grandTotalUsd ? usd(grandTotalUsd) : "-"}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#1e40af;text-align:center;">${grandTotalIqd ? fmtIqd(grandTotalIqd) : "-"}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:center;">${grandRetUsdPrint ? usd(grandRetUsdPrint) : "-"}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:center;">${grandRetIqdPrint ? fmtIqd(grandRetIqdPrint) : "-"}</td>
             </tr>
           </tbody>
         </table>
@@ -982,14 +982,14 @@ export default function RepStatementPage() {
       const fmt = currency === "USD" ? usd : fmtIqd;
       const rows = items.map((inv: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${inv.invoiceNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(inv.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${inv.invoiceNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(inv.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${inv.customerName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${fmt(parseFloat(inv.subtotal || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(inv.discount || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(inv.amountPaid || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#dc2626;">${fmt(parseFloat(inv.remaining || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${fmt(parseFloat(inv.subtotal || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(inv.discount || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(inv.amountPaid || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#dc2626;">${fmt(parseFloat(inv.remaining || "0"))}</td>
         </tr>
       `).join("");
       return `
@@ -1011,10 +1011,10 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;">${fmt(total)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#ea580c;">${fmt(totalDiscount)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#16a34a;">${fmt(totalPaid)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#dc2626;">${fmt(totalRem)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#ea580c;">${fmt(totalDiscount)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#16a34a;">${fmt(totalPaid)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#dc2626;">${fmt(totalRem)}</td>
             </tr>
           </tbody>
         </table>`;
@@ -1030,7 +1030,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -1190,13 +1190,13 @@ export default function RepStatementPage() {
       const fmt = currency === "USD" ? usd : fmtIqd;
       const rows = items.map((r: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${r.returnNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${r.returnNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${r.customerName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${fmt(parseFloat(r.subtotal || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(r.amountPaid || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#dc2626;">${fmt(parseFloat(r.remaining || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${fmt(parseFloat(r.subtotal || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(r.amountPaid || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#dc2626;">${fmt(parseFloat(r.remaining || "0"))}</td>
         </tr>
       `).join("");
       return `
@@ -1217,9 +1217,9 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;">${fmt(total)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#16a34a;">${fmt(totalPaid)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#dc2626;">${fmt(totalRem)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#16a34a;">${fmt(totalPaid)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#dc2626;">${fmt(totalRem)}</td>
             </tr>
           </tbody>
         </table>`;
@@ -1235,7 +1235,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -1389,12 +1389,12 @@ export default function RepStatementPage() {
       const totalDiscount = items.reduce((s: number, r: any) => s + parseFloat(r.discount || "0"), 0);
       const rows = items.map((r: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${r.receiptNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${r.receiptNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${r.customerName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(r.amount || "0"))}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(r.discount || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(r.amount || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(r.discount || "0"))}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${r.note || "-"}</td>
         </tr>
       `).join("");
@@ -1416,8 +1416,8 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#16a34a;">${fmt(total)}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#ea580c;">${fmt(totalDiscount)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#16a34a;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#ea580c;">${fmt(totalDiscount)}</td>
               <td style="padding:8px;"></td>
             </tr>
           </tbody>
@@ -1429,11 +1429,11 @@ export default function RepStatementPage() {
       const total = items.reduce((s: number, r: any) => s + parseFloat(r.amountPaid || "0"), 0);
       const rows = items.map((s: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${s.invoiceNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(s.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${s.invoiceNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(s.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${s.customerName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(s.amountPaid || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#16a34a;">${fmt(parseFloat(s.amountPaid || "0"))}</td>
         </tr>
       `).join("");
       return `
@@ -1452,7 +1452,7 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#16a34a;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#16a34a;">${fmt(total)}</td>
             </tr>
           </tbody>
         </table>`;
@@ -1468,7 +1468,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -1500,8 +1500,8 @@ export default function RepStatementPage() {
           if (grandTotalUsd <= 0 && grandTotalIqd <= 0) return '';
           let html = '<div style="margin-top:20px;padding:12px 16px;background:#f1f5f9;border:2px solid #334155;border-radius:8px;">';
           html += '<h3 style="font-size:14pt;font-weight:800;margin:0 0 8px;color:#334155;text-align:center;">' + t("Grand Total") + '</h3>';
-          if (grandTotalUsd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#1d4ed8;">' + t("Customer Receipts") + ' + ' + t("Cash Received") + ' (USD): <span style="font-family:monospace;">' + usd(grandTotalUsd) + '</span></p>';
-          if (grandTotalIqd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#047857;">' + t("Customer Receipts") + ' + ' + t("Cash Received") + ' (IQD): <span style="font-family:monospace;">' + fmtIqd(grandTotalIqd) + '</span></p>';
+          if (grandTotalUsd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#1d4ed8;">' + t("Customer Receipts") + ' + ' + t("Cash Received") + ' (USD): <span style="font-family:'Rubik',sans-serif;">' + usd(grandTotalUsd) + '</span></p>';
+          if (grandTotalIqd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#047857;">' + t("Customer Receipts") + ' + ' + t("Cash Received") + ' (IQD): <span style="font-family:'Rubik',sans-serif;">' + fmtIqd(grandTotalIqd) + '</span></p>';
           html += '</div>';
           return html;
         })()}
@@ -1684,11 +1684,11 @@ export default function RepStatementPage() {
       const total = items.reduce((s: number, r: any) => s + parseFloat(r.amountPaid || "0"), 0);
       const rows = items.map((r: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${r.returnNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${r.returnNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(r.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${r.customerName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(r.amountPaid || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#ea580c;">${fmt(parseFloat(r.amountPaid || "0"))}</td>
         </tr>
       `).join("");
       return `
@@ -1707,7 +1707,7 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#ea580c;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#ea580c;">${fmt(total)}</td>
             </tr>
           </tbody>
         </table>`;
@@ -1718,11 +1718,11 @@ export default function RepStatementPage() {
       const total = items.reduce((s: number, p: any) => s + parseFloat(p.amount || "0"), 0);
       const rows = items.map((p: any, i: number) => `
         <tr>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${i + 1}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${p.paymentNumber}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(p.date)}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${i + 1}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${p.paymentNumber}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(p.date)}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${p.agentName}</td>
-          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;color:#1d4ed8;">${fmt(parseFloat(p.amount || "0"))}</td>
+          <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;color:#1d4ed8;">${fmt(parseFloat(p.amount || "0"))}</td>
           <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${p.note || "-"}</td>
         </tr>
       `).join("");
@@ -1743,7 +1743,7 @@ export default function RepStatementPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="4" style="padding:8px;font-size:11pt;font-weight:700;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:monospace;text-align:center;color:#1d4ed8;">${fmt(total)}</td>
+              <td style="padding:8px;font-size:11pt;font-weight:700;font-family:'Rubik',sans-serif;text-align:center;color:#1d4ed8;">${fmt(total)}</td>
               <td style="padding:8px;"></td>
             </tr>
           </tbody>
@@ -1753,7 +1753,7 @@ export default function RepStatementPage() {
     const grandTotalUsd = returnPaymentsUsd.reduce((s: number, r: any) => s + parseFloat(r.amountPaid || "0"), 0) + paymentsUsd.reduce((s: number, p: any) => s + parseFloat(p.amount || "0"), 0);
     const grandTotalIqd = returnPaymentsIqd.reduce((s: number, r: any) => s + parseFloat(r.amountPaid || "0"), 0) + paymentsIqd.reduce((s: number, p: any) => s + parseFloat(p.amount || "0"), 0);
 
-    const fontLink = i18n.language === "ku" ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">' : '<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">';
+    const fontLink = i18n.language === "ku" ? '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">' : '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
     const html = `<!DOCTYPE html>
       <html dir="${dir}" lang="${i18n.language}">
@@ -1765,7 +1765,7 @@ export default function RepStatementPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
@@ -1794,8 +1794,8 @@ export default function RepStatementPage() {
         ${(grandTotalUsd > 0 || grandTotalIqd > 0) ? (() => {
           let html = '<div style="margin-top:20px;padding:12px 16px;background:#f1f5f9;border:2px solid #334155;border-radius:8px;">';
           html += '<h3 style="font-size:14pt;font-weight:800;margin:0 0 8px;color:#334155;text-align:center;">' + t("Grand Total") + '</h3>';
-          if (grandTotalUsd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#1d4ed8;">' + t("Return Payments") + ' + ' + t("Customer Payments") + ' (USD): <span style="font-family:monospace;">' + usd(grandTotalUsd) + '</span></p>';
-          if (grandTotalIqd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#047857;">' + t("Return Payments") + ' + ' + t("Customer Payments") + ' (IQD): <span style="font-family:monospace;">' + fmtIqd(grandTotalIqd) + '</span></p>';
+          if (grandTotalUsd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#1d4ed8;">' + t("Return Payments") + ' + ' + t("Customer Payments") + ' (USD): <span style="font-family:'Rubik',sans-serif;">' + usd(grandTotalUsd) + '</span></p>';
+          if (grandTotalIqd > 0) html += '<p style="font-size:13pt;font-weight:700;margin:4px 0;text-align:center;color:#047857;">' + t("Return Payments") + ' + ' + t("Customer Payments") + ' (IQD): <span style="font-family:'Rubik',sans-serif;">' + fmtIqd(grandTotalIqd) + '</span></p>';
           html += '</div>';
           return html;
         })() : ''}

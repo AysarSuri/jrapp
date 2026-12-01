@@ -316,7 +316,7 @@ export default function CustomersPage() {
       : openingCell(0, defaultCurrency.code);
     const leadCols = 3 + (fv.customer_address ? 1 : 0) + (fv.customer_agent ? 1 : 0);
 
-    const reportFont = "Tahoma, 'Segoe UI', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Cairo', 'Tajawal', sans-serif";
+    const reportFont = "'Rubik', sans-serif";
     const html = `<!DOCTYPE html>
 <html dir="${dir}" lang="${i18n.language || "ar"}">
 <head>
@@ -324,12 +324,12 @@ export default function CustomersPage() {
   <meta charset="utf-8">
   <title>${title} — ${companyName}</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       font-family: ${reportFont};
+      font-weight: 500;
       font-size: 14px;
-      font-weight: 700;
       direction: ${dir};
       color: #0f172a;
       background: #fff;
@@ -479,7 +479,7 @@ export default function CustomersPage() {
     }
     tr:nth-child(even) { background: #f8fafc; }
     tr:hover { background: #f1f5f9; }
-    .mono { font-family: 'Tahoma', 'Segoe UI', sans-serif; letter-spacing: 0; }
+    .mono { font-family: 'Rubik', sans-serif; letter-spacing: 0; }
     .num { font-weight: 700; color: #64748b; width: 36px; }
     .name-cell {
       font-family: ${reportFont};

@@ -244,15 +244,15 @@ export default function AgentStatementIqdPage() {
 
     const rows = entriesWithBalance.map((entry, i) => `
       <tr>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${i + 1}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${formatDate(entry.date)}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-weight:700;font-size:9pt;">${entry.reference || "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${i + 1}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${formatDate(entry.date)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-weight:700;font-size:9pt;">${entry.reference || "-"}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;">${entry.time}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:600;">${typeLabel(entry.type)}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;">${entry.description || "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#dc2626;font-size:9pt;">${entry.debit > 0 ? formatIQD(entry.debit) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#16a34a;font-size:9pt;">${entry.credit > 0 ? formatIQD(entry.credit) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:800;color:#1e40af;font-size:9pt;">${formatIQD(entry.balance)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#dc2626;font-size:9pt;">${entry.debit > 0 ? formatIQD(entry.debit) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#16a34a;font-size:9pt;">${entry.credit > 0 ? formatIQD(entry.credit) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:800;color:#1e40af;font-size:9pt;">${formatIQD(entry.balance)}</td>
       </tr>
     `).join("");
 
@@ -264,13 +264,13 @@ export default function AgentStatementIqdPage() {
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;">-</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:700;color:#1e40af;">${t('Opening Balance')}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;font-weight:700;">${t('Opening Balance')}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#dc2626;font-size:9pt;">${openingBalanceIqd > 0 ? formatIQD(openingBalanceIqd) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:700;color:#16a34a;font-size:9pt;">${openingBalanceIqd < 0 ? formatIQD(Math.abs(openingBalanceIqd)) : ""}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:monospace;font-weight:800;color:#1e40af;font-size:9pt;">${formatIQD(openingBalanceIqd)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#dc2626;font-size:9pt;">${openingBalanceIqd > 0 ? formatIQD(openingBalanceIqd) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;color:#16a34a;font-size:9pt;">${openingBalanceIqd < 0 ? formatIQD(Math.abs(openingBalanceIqd)) : ""}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:800;color:#1e40af;font-size:9pt;">${formatIQD(openingBalanceIqd)}</td>
       </tr>
     ` : "";
 
-    const fontLink = `<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">`;
+    const fontLink = `<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">`;
     const html = `<!DOCTYPE html>
       <html dir="${dir}" lang="${i18n.language}">
       <head>
@@ -281,7 +281,7 @@ export default function AgentStatementIqdPage() {
         <style>
           ${printStyles}
           @page { size: A4 landscape; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
           td small { color: #000 !important; }
           .info-label { color: #000 !important; }
@@ -335,9 +335,9 @@ export default function AgentStatementIqdPage() {
             ${rows}
             <tr style="background:#f1f5f9;font-weight:bold;">
               <td colspan="6" style="padding:8px;font-size:10pt;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#dc2626;text-align:${numAlign};">${formatIQD(totalDebit)}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#16a34a;text-align:${numAlign};">${formatIQD(totalCredit)}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#1e40af;text-align:${numAlign};">${formatIQD(finalBalance)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#dc2626;text-align:${numAlign};">${formatIQD(totalDebit)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#16a34a;text-align:${numAlign};">${formatIQD(totalCredit)}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#1e40af;text-align:${numAlign};">${formatIQD(finalBalance)}</td>
             </tr>
           </tbody>
         </table>
@@ -386,7 +386,7 @@ export default function AgentStatementIqdPage() {
         <style>
           ${printStyles}
           @page { size: A4 portrait; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3, h4, h5, h6, small, label { color: inherit; }
         </style>
       </head>
@@ -422,7 +422,7 @@ export default function AgentStatementIqdPage() {
             <div style="background:#eff6ff;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#1e40af;">
               <span>${t("Opening Balance")}</span>
               <span style="display:flex;align-items:center;">
-                <span style="font-family:monospace;font-size:10pt;font-weight:900;min-width:130px;text-align:left;">${formatIQD(openingBalanceIqd)}</span>
+                <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:900;min-width:130px;text-align:left;">${formatIQD(openingBalanceIqd)}</span>
                 <span style="width:40px;"></span>
                 <span style="color:#64748b;font-size:9pt;font-weight:700;white-space:nowrap;min-width:170px;text-align:left;">${t("Cumulative Balance")}: ${formatIQD(openingBalanceIqd)}</span>
               </span>
@@ -464,22 +464,22 @@ export default function AgentStatementIqdPage() {
                       ${items.map((item: any) => `
                         <tr style="color:${isReturn ? '#dc2626' : 'inherit'};">
                           <td style="padding:3px 6px;border-bottom:1px solid #f1f5f9;width:45%;">${item.productName || "-"}</td>
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:monospace;width:50px;">${item.quantity || "0"}</td>
-                          ${hasGift ? `<td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:monospace;width:45px;">${item.gift || "0"}</td>` : ""}
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:monospace;width:65px;">${formatIQD(parseFloat(item.price || "0"))}</td>
-                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:monospace;font-weight:700;width:70px;">${formatIQD(parseFloat(item.amount || "0"))}</td>
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:'Rubik',sans-serif;width:50px;">${item.quantity || "0"}</td>
+                          ${hasGift ? `<td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:center;font-family:'Rubik',sans-serif;width:45px;">${item.gift || "0"}</td>` : ""}
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:'Rubik',sans-serif;width:65px;">${formatIQD(parseFloat(item.price || "0"))}</td>
+                          <td style="padding:3px 4px;border-bottom:1px solid #f1f5f9;text-align:${numAlign};font-family:'Rubik',sans-serif;font-weight:700;width:70px;">${formatIQD(parseFloat(item.amount || "0"))}</td>
                           <td style="padding:3px 6px;border-bottom:1px solid #f1f5f9;"></td>
                         </tr>
                       `).join("")}
                       <tr style="background:#f8fafc;font-weight:700;font-size:9pt;">
                         <td colspan="${colCount + 1}" style="padding:4px 6px;">
                           <div style="display:flex;align-items:center;gap:36px;direction:ltr;">
-                            <span style="color:#64748b;white-space:nowrap;">${t("Cumulative Balance")}: <span style="font-family:monospace;">${formatIQD(entry.cumBalance)}</span></span>
-                            <span style="color:${isReturn ? '#dc2626' : '#2563eb'};font-family:monospace;">${remaining > 0 ? `${t("Remaining")}: ${formatIQD(remaining)}` : ""}</span>
-                            ${!isReturn && discount > 0 ? `<span style="color:#d97706;">${t("Discount")}: <span style="font-family:monospace;">${formatIQD(discount)}</span></span>` : ""}
-                            ${!isReturn && amountPaid > 0 ? `<span style="color:#16a34a;">${t("Amount Received")}: <span style="font-family:monospace;">${formatIQD(amountPaid)}</span></span>` : ""}
-                            ${isReturn && amountPaid > 0 ? `<span style="color:#dc2626;">${t("Amount Paid")}: <span style="font-family:monospace;">${formatIQD(amountPaid)}</span></span>` : ""}
-                            <span style="color:${isReturn ? '#dc2626' : '#64748b'};">${t("Total")}: <span style="font-family:monospace;">${formatIQD(entry.debit || entry.credit)}</span></span>
+                            <span style="color:#64748b;white-space:nowrap;">${t("Cumulative Balance")}: <span style="font-family:'Rubik',sans-serif;">${formatIQD(entry.cumBalance)}</span></span>
+                            <span style="color:${isReturn ? '#dc2626' : '#2563eb'};font-family:'Rubik',sans-serif;">${remaining > 0 ? `${t("Remaining")}: ${formatIQD(remaining)}` : ""}</span>
+                            ${!isReturn && discount > 0 ? `<span style="color:#d97706;">${t("Discount")}: <span style="font-family:'Rubik',sans-serif;">${formatIQD(discount)}</span></span>` : ""}
+                            ${!isReturn && amountPaid > 0 ? `<span style="color:#16a34a;">${t("Amount Received")}: <span style="font-family:'Rubik',sans-serif;">${formatIQD(amountPaid)}</span></span>` : ""}
+                            ${isReturn && amountPaid > 0 ? `<span style="color:#dc2626;">${t("Amount Paid")}: <span style="font-family:'Rubik',sans-serif;">${formatIQD(amountPaid)}</span></span>` : ""}
+                            <span style="color:${isReturn ? '#dc2626' : '#64748b'};">${t("Total")}: <span style="font-family:'Rubik',sans-serif;">${formatIQD(entry.debit || entry.credit)}</span></span>
                           </div>
                         </td>
                       </tr>
@@ -495,7 +495,7 @@ export default function AgentStatementIqdPage() {
                   <div style="background:#fef2f2;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#dc2626;">
                     <span>${seqNum}. ${t("Amount Received")} &nbsp;&nbsp; ${t("Invoice Number")}: ${entry.reference || "-"} &nbsp;&nbsp; ${t("Date")}: ${formatDate(entry.date)}${entry.description ? ` &nbsp;&nbsp; ${entry.description}` : ""}</span>
                     <span style="display:flex;align-items:center;">
-                      <span style="font-family:monospace;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.credit)}</span>
+                      <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.credit)}</span>
                       <span style="width:40px;"></span>
                       <span style="color:#64748b;font-size:10pt;font-weight:700;white-space:nowrap;min-width:170px;text-align:left;">${t("Cumulative Balance")}: ${formatIQD(entry.cumBalance)}</span>
                     </span>
@@ -510,7 +510,7 @@ export default function AgentStatementIqdPage() {
                   <div style="background:#faf5ff;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#7c3aed;">
                     <span>${seqNum}. ${t("Discount")} &nbsp;&nbsp; ${t("Invoice Number")}: ${entry.reference || "-"} &nbsp;&nbsp; ${t("Date")}: ${formatDate(entry.date)}${entry.description ? ` &nbsp;&nbsp; ${entry.description}` : ""}</span>
                     <span style="display:flex;align-items:center;">
-                      <span style="font-family:monospace;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.credit)}</span>
+                      <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.credit)}</span>
                       <span style="width:40px;"></span>
                       <span style="color:#64748b;font-size:10pt;font-weight:700;white-space:nowrap;min-width:170px;text-align:left;">${t("Cumulative Balance")}: ${formatIQD(entry.cumBalance)}</span>
                     </span>
@@ -525,7 +525,7 @@ export default function AgentStatementIqdPage() {
                   <div style="background:#f1f5f9;padding:8px 12px;font-size:9pt;font-weight:700;direction:${dir};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#000;">
                     <span>${seqNum}. ${t("Amount Paid")} &nbsp;&nbsp; ${t("Invoice Number")}: ${entry.reference || "-"} &nbsp;&nbsp; ${t("Date")}: ${formatDate(entry.date)}${entry.description ? ` &nbsp;&nbsp; ${entry.description}` : ""}</span>
                     <span style="display:flex;align-items:center;">
-                      <span style="font-family:monospace;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.debit)}</span>
+                      <span style="font-family:'Rubik',sans-serif;font-size:10pt;font-weight:700;min-width:130px;text-align:left;">${formatIQD(entry.debit)}</span>
                       <span style="width:40px;"></span>
                       <span style="color:#64748b;font-size:10pt;font-weight:700;white-space:nowrap;min-width:170px;text-align:left;">${t("Cumulative Balance")}: ${formatIQD(entry.cumBalance)}</span>
                     </span>

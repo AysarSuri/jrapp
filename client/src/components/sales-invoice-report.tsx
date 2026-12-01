@@ -286,7 +286,7 @@ export default function SalesInvoiceReport({ invoiceId, open, onOpenChange, curr
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : invoice ? (
-          <div ref={printRef} style={{ position: "relative", width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ position: "relative", width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.logo && (
               <div style={{ position: "absolute", top: "58%", left: "50%", transform: "translate(-50%, -50%)", zIndex: 0, pointerEvents: "none" }}>
                 <img src={companyProfile.logo} alt="" style={{ width: 300, height: 300, objectFit: "contain", opacity: 0.08 }} />
@@ -344,7 +344,7 @@ export default function SalesInvoiceReport({ invoiceId, open, onOpenChange, curr
                 <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 10px", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0", width: "50%", boxSizing: "border-box" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <span style={{ fontWeight: 700, color: "#64748b" }}>{t("Mobile")}:</span>
-                  <span style={{ fontWeight: 700, marginLeft: "auto", fontFamily: "monospace", color: "#1e293b", fontSize: "13pt" }}>{invoice.mobile}</span>
+                  <span style={{ fontWeight: 700, marginLeft: "auto", fontFamily: "'Rubik', sans-serif", color: "#1e293b", fontSize: "13pt" }}>{invoice.mobile}</span>
                 </div>
               )}
               {invoice.address && (
@@ -365,7 +365,7 @@ export default function SalesInvoiceReport({ invoiceId, open, onOpenChange, curr
                 <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 10px", borderBottom: "1px solid #e2e8f0", width: "50%", boxSizing: "border-box" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                   <span style={{ fontWeight: 700, color: "#64748b" }}>{t("Rep. Mobile")}:</span>
-                  <span style={{ fontWeight: 700, marginLeft: "auto", fontFamily: "monospace", color: "#1e293b", fontSize: "13pt" }}>{invoice.representativeMobile}</span>
+                  <span style={{ fontWeight: 700, marginLeft: "auto", fontFamily: "'Rubik', sans-serif", color: "#1e293b", fontSize: "13pt" }}>{invoice.representativeMobile}</span>
                 </div>
               )}
               {invoice.note && (
@@ -394,13 +394,13 @@ export default function SalesInvoiceReport({ invoiceId, open, onOpenChange, curr
                 {items?.map((item, idx) => (
                   <tr key={item.id} style={{ background: "transparent" }}>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{idx + 1}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{item.productCode}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{item.productCode}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: isRtl ? "right" : "left", fontWeight: 700, color: "#000" }}>{resolveProductName(item)}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{item.quantity}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{resolveUnitName(item.unit, unitsList)}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{(() => { const prod = item.productId && allProducts ? allProducts.find(p => p.id === item.productId) : null; return prod ? fmt(parseFloat(item.quantity || "0") * parseFloat(prod.weight || "0")) : "-"; })()}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{(() => { const prod = item.productId && allProducts ? allProducts.find(p => p.id === item.productId) : null; return prod ? fmt(parseFloat(item.quantity || "0") * parseFloat(prod.weight || "0")) : "-"; })()}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
                   </tr>
                 ))}
               </tbody>
@@ -424,14 +424,14 @@ export default function SalesInvoiceReport({ invoiceId, open, onOpenChange, curr
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     {t("Driver Mobile")}:
                   </span>
-                  <span style={{ fontWeight: 500, fontFamily: "monospace" }}>{invoice.driverMobile || "-"}</span>
+                  <span style={{ fontWeight: 500, fontFamily: "'Rubik', sans-serif" }}>{invoice.driverMobile || "-"}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "space-between", padding: "3px 0", fontSize: "11pt" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5a1 1 0 0 1-1 1h-1"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                     {t("Vehicle Number")}:
                   </span>
-                  <span style={{ fontWeight: 500, fontFamily: "monospace" }}>{invoice.vehicleNumber || "-"}</span>
+                  <span style={{ fontWeight: 500, fontFamily: "'Rubik', sans-serif" }}>{invoice.vehicleNumber || "-"}</span>
                 </div>
               </div>
 

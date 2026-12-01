@@ -313,7 +313,7 @@ export default function ProductDamagePage() {
       const prNames = (dmg.itemProductNames || []).join("، ");
       return `<tr>
         <td>${i + 1}</td>
-        <td style="font-weight:600;font-family:monospace">${dmg.damageNumber}</td>
+        <td style="font-weight:600;font-family:'Rubik',sans-serif">${dmg.damageNumber}</td>
         <td>${formatDate(dmg.date)}</td>
         <td>${dmg.time || "-"}</td>
         <td>${dmg.warehouseName || "-"}</td>

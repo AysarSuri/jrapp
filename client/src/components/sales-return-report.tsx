@@ -265,7 +265,7 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : returnData ? (
-          <div ref={printRef} style={{ position: "relative", width: 794, minWidth: 794, direction: isRtl ? "rtl" : "ltr", fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ position: "relative", width: 794, minWidth: 794, direction: isRtl ? "rtl" : "ltr", fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.logo && (
               <div style={{ position: "absolute", top: "58%", left: "50%", transform: "translate(-50%, -50%)", zIndex: 0, pointerEvents: "none" }}>
                 <img src={companyProfile.logo} alt="" style={{ width: 300, height: 300, objectFit: "contain", opacity: 0.08 }} />
@@ -323,7 +323,7 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
                 <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 10px", borderBottom: "1px solid #e2e8f0", borderRight: "1px solid #e2e8f0", width: "50%", boxSizing: "border-box" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <span style={{ fontWeight: 700, color: "#64748b" }}>{t("Mobile")}:</span>
-                  <span style={{ fontWeight: 700, marginInlineStart: "auto", fontFamily: "monospace", color: "#1e293b", fontSize: "13pt" }}>{returnData.mobile}</span>
+                  <span style={{ fontWeight: 700, marginInlineStart: "auto", fontFamily: "'Rubik', sans-serif", color: "#1e293b", fontSize: "13pt" }}>{returnData.mobile}</span>
                 </div>
               )}
               {returnData.address && (
@@ -344,7 +344,7 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
                 <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 10px", borderBottom: "1px solid #e2e8f0", width: "50%", boxSizing: "border-box" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                   <span style={{ fontWeight: 700, color: "#64748b" }}>{t("Rep. Mobile")}:</span>
-                  <span style={{ fontWeight: 700, marginInlineStart: "auto", fontFamily: "monospace", color: "#1e293b", fontSize: "13pt" }}>{returnData.representativeMobile}</span>
+                  <span style={{ fontWeight: 700, marginInlineStart: "auto", fontFamily: "'Rubik', sans-serif", color: "#1e293b", fontSize: "13pt" }}>{returnData.representativeMobile}</span>
                 </div>
               )}
               {returnData.note && (
@@ -373,13 +373,13 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
                 {items?.map((item, idx) => (
                   <tr key={item.id} style={{ background: "transparent" }}>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{idx + 1}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{item.productCode}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{item.productCode}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: isRtl ? "right" : "left", fontWeight: 700, color: "#000" }}>{resolveProductName(item)}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{item.quantity}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{item.gift && parseFloat(item.gift) > 0 ? item.gift : "-"}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700, color: "#000" }}>{resolveUnitName(item.unit, unitsList)}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#000" }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
                   </tr>
                 ))}
               </tbody>
@@ -393,19 +393,19 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
                 </h3>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt" }}>
                   <span style={{ fontWeight: 600, color: "#64748b" }}>{t("Total")}:</span>
-                  <span style={{ fontWeight: 700, fontFamily: "monospace", color: "#000" }}>{currencyPrefix}{fmt(returnData.subtotal)}{currencySuffix}</span>
+                  <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: "#000" }}>{currencyPrefix}{fmt(returnData.subtotal)}{currencySuffix}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt" }}>
                   <span style={{ fontWeight: 600, color: "#64748b" }}>{t("Paid Amount")}:</span>
-                  <span style={{ fontWeight: 700, fontFamily: "monospace", color: "#16a34a" }}>{currencyPrefix}{fmt(returnData.amountPaid)}{currencySuffix}</span>
+                  <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: "#16a34a" }}>{currencyPrefix}{fmt(returnData.amountPaid)}{currencySuffix}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt", borderTop: "1px solid #e2e8f0", paddingTop: 4 }}>
                   <span style={{ fontWeight: 700, color: "#000" }}>{t("Remaining")}:</span>
-                  <span style={{ fontWeight: 700, fontFamily: "monospace", color: "#dc2626" }}>{currencyPrefix}{fmt(returnData.remaining)}{currencySuffix}</span>
+                  <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: "#dc2626" }}>{currencyPrefix}{fmt(returnData.remaining)}{currencySuffix}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt", borderTop: "1px solid #e2e8f0", paddingTop: 4 }}>
                   <span style={{ fontWeight: 600, color: "#64748b" }}>{t("Opening Balance")}:</span>
-                  <span style={{ fontWeight: 700, fontFamily: "monospace", color: oldDebt > 0 ? "#dc2626" : oldDebt < 0 ? "#16a34a" : "#000" }}>{currencyPrefix}{fmt(oldDebt)}{currencySuffix}</span>
+                  <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: oldDebt > 0 ? "#dc2626" : oldDebt < 0 ? "#16a34a" : "#000" }}>{currencyPrefix}{fmt(oldDebt)}{currencySuffix}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "5px 0 2px", fontSize: "13pt", fontWeight: 700, color: totalBalance > 0 ? "#dc2626" : totalBalance < 0 ? "#16a34a" : fieldColor, borderTop: `2px solid ${fieldColor}`, marginTop: 5 }}>
                   <span style={{ color: "#000", fontSize: "10pt" }}>{t("Remaining with")} {totalBalance > 0 ? returnData.customerName : (companyProfile?.name || "")}:</span>
@@ -424,11 +424,11 @@ export default function SalesReturnReport({ returnId, open, onOpenChange, curren
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt" }}>
                   <span style={{ fontWeight: 600, color: "#64748b" }}>{t("Driver Mobile")}:</span>
-                  <span style={{ fontWeight: 500, fontFamily: "monospace" }}>{returnData.driverMobile || "-"}</span>
+                  <span style={{ fontWeight: 500, fontFamily: "'Rubik', sans-serif" }}>{returnData.driverMobile || "-"}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 0", fontSize: "11pt" }}>
                   <span style={{ fontWeight: 600, color: "#64748b" }}>{t("Vehicle Number")}:</span>
-                  <span style={{ fontWeight: 500, fontFamily: "monospace" }}>{returnData.vehicleNumber || "-"}</span>
+                  <span style={{ fontWeight: 500, fontFamily: "'Rubik', sans-serif" }}>{returnData.vehicleNumber || "-"}</span>
                 </div>
               </div>
             </div>

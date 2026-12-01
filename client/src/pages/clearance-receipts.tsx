@@ -716,7 +716,7 @@ export default function ClearanceReceiptsPage() {
             </DialogTitle>
           </DialogHeader>
           {viewReceipt && (
-            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif", padding: 15 }}>
+            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif", padding: 15 }}>
               {companyProfile?.cliche && (
                 <div style={{ textAlign: "center", marginBottom: 10 }}>
                   <img src={companyProfile.cliche} alt={companyProfile?.name || ""} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -756,7 +756,7 @@ export default function ClearanceReceiptsPage() {
                 {parseFloat(viewReceipt.amountUsd) > 0 && (
                   <div style={{ border: "2px solid #2563eb", borderRadius: 6, padding: 15, textAlign: "center", flex: 1, minWidth: 0 }}>
                     <p style={{ fontSize: "11pt", color: "#555", marginBottom: 5 }}>{t("USD Amount")}</p>
-                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#2563eb", fontFamily: "monospace" }}>${fmt(viewReceipt.amountUsd)}</p>
+                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#2563eb", fontFamily: "'Rubik', sans-serif" }}>${fmt(viewReceipt.amountUsd)}</p>
                     <p style={{ fontSize: "10pt", color: "#666", marginTop: 6, fontStyle: "italic" }}>
                       {numberToWords(parseFloat(viewReceipt.amountUsd), i18n.language, t("Dollar"))}
                     </p>
@@ -765,7 +765,7 @@ export default function ClearanceReceiptsPage() {
                 {parseFloat(viewReceipt.amountIqd) > 0 && (
                   <div style={{ border: "2px solid #ea580c", borderRadius: 6, padding: 15, textAlign: "center", flex: 1, minWidth: 0 }}>
                     <p style={{ fontSize: "11pt", color: "#555", marginBottom: 5 }}>{t("IQD Amount")}</p>
-                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#ea580c", fontFamily: "monospace" }}>{fmt(viewReceipt.amountIqd)} IQD</p>
+                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#ea580c", fontFamily: "'Rubik', sans-serif" }}>{fmt(viewReceipt.amountIqd)} IQD</p>
                     <p style={{ fontSize: "10pt", color: "#666", marginTop: 6, fontStyle: "italic" }}>
                       {numberToWords(parseFloat(viewReceipt.amountIqd), i18n.language, t("Dinar"))}
                     </p>

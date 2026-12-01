@@ -133,15 +133,16 @@ export function printReport(config: PrintConfig): void {
 <meta charset="utf-8">
 <title>${title}</title>
 <style>
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:100 900;src:url('${window.location.origin}/fonts/noto-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:100 900;src:url('${window.location.origin}/fonts/noto-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:400;src:url('${window.location.origin}/fonts/tajawal-400-latin.woff2') format('woff2')}
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:700;src:url('${window.location.origin}/fonts/tajawal-700-latin.woff2') format('woff2')}
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:800;src:url('${window.location.origin}/fonts/tajawal-800-latin.woff2') format('woff2')}
-  @font-face{font-family:'AppFont';font-style:normal;font-weight:900;src:url('${window.location.origin}/fonts/tajawal-900-latin.woff2') format('woff2')}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:400;src:url('${window.location.origin}/fonts/rubik-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:400;src:url('${window.location.origin}/fonts/rubik-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:500;src:url('${window.location.origin}/fonts/rubik-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:500;src:url('${window.location.origin}/fonts/rubik-latin-500.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:700;src:url('${window.location.origin}/fonts/rubik-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:'AppFont';font-style:normal;font-weight:700;src:url('${window.location.origin}/fonts/rubik-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:'AppFont',sans-serif;
+    font-family:'AppFont','Rubik',sans-serif;
+    font-weight:500;
     font-size:${bodyFontSize}px;
     color:${bodyColor};
     direction:rtl;
@@ -150,7 +151,7 @@ export function printReport(config: PrintConfig): void {
     print-color-adjust:exact;
   }
   @page{size:A4 ${orientation};margin:0.2cm}
-  @page{@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#9ca3af;font-family:'AppFont',sans-serif}}
+  @page{@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#9ca3af;font-family:'AppFont','Rubik',sans-serif}}
 
   /* ── Header ── */
   .page-header{
@@ -242,7 +243,7 @@ export function printReport(config: PrintConfig): void {
   .negative{color:#dc2626;font-weight:700}
   .discount-val{color:#16a34a;font-weight:700}
   .tax-val{color:#d97706;font-weight:600}
-  .mono{font-family:'Courier New',monospace;font-size:12px;font-weight:600;color:#111}
+  .mono{font-family:'AppFont','Rubik',sans-serif;font-size:12px;font-weight:500;color:#111}
   .dim{color:#333;font-size:12px;font-weight:600}
 
   /* ── Footer ── */

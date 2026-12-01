@@ -72,7 +72,7 @@ export function buildCapitalReportHtml(
 *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4 portrait;margin:0.2cm}
 html,body{background:#eef2f7}
-body{font-family:'Segoe UI','Tahoma',Arial,sans-serif;color:#0f172a;padding:14px;font-size:12.5px}
+body{font-family:'Rubik',sans-serif;font-weight:500;color:#0f172a;padding:14px;font-size:12.5px}
 .sheet{max-width:190mm;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(15,23,42,.10);border:1px solid #e2e8f0}
 /* Header */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:linear-gradient(135deg,#064e3b 0%,#065f46 55%,#047857 100%);color:#fff}
@@ -98,7 +98,7 @@ thead th:last-child{border-radius:9px 0 0 9px}
 tbody td{padding:10px 8px;border-bottom:1px solid #eef2f7;vertical-align:middle}
 tbody tr:nth-child(even) td{background:#f8fafc}
 .c{text-align:center}
-.num{font-family:'Segoe UI',Tahoma,sans-serif;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num{font-family:'Rubik',sans-serif;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.idx{color:#94a3b8;font-weight:700;width:38px}
 td.br{text-align:right;font-weight:900;color:#0f172a}
 td.inv{color:#047857;font-weight:900}

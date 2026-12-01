@@ -714,7 +714,7 @@ export default function ClearancePaymentsPage() {
             </DialogTitle>
           </DialogHeader>
           {viewPayment && (
-            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif", padding: 15 }}>
+            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif", padding: 15 }}>
               {companyProfile?.cliche && (
                 <div style={{ textAlign: "center", marginBottom: 10 }}>
                   <img src={companyProfile.cliche} alt={companyProfile?.name || ""} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -754,7 +754,7 @@ export default function ClearancePaymentsPage() {
                 {parseFloat(viewPayment.amountUsd) > 0 && (
                   <div style={{ border: "2px solid #dc2626", borderRadius: 6, padding: 15, textAlign: "center", flex: 1, minWidth: 0 }}>
                     <p style={{ fontSize: "11pt", color: "#555", marginBottom: 5 }}>{t("USD Amount")}</p>
-                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#dc2626", fontFamily: "monospace" }}>${fmt(viewPayment.amountUsd)}</p>
+                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#dc2626", fontFamily: "'Rubik', sans-serif" }}>${fmt(viewPayment.amountUsd)}</p>
                     <p style={{ fontSize: "10pt", color: "#666", marginTop: 6, fontStyle: "italic" }}>
                       {numberToWords(parseFloat(viewPayment.amountUsd), i18n.language, t("Dollar"))}
                     </p>
@@ -763,7 +763,7 @@ export default function ClearancePaymentsPage() {
                 {parseFloat(viewPayment.amountIqd) > 0 && (
                   <div style={{ border: "2px solid #ea580c", borderRadius: 6, padding: 15, textAlign: "center", flex: 1, minWidth: 0 }}>
                     <p style={{ fontSize: "11pt", color: "#555", marginBottom: 5 }}>{t("IQD Amount")}</p>
-                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#ea580c", fontFamily: "monospace" }}>{fmt(viewPayment.amountIqd)} IQD</p>
+                    <p style={{ fontSize: "22pt", fontWeight: 700, color: "#ea580c", fontFamily: "'Rubik', sans-serif" }}>{fmt(viewPayment.amountIqd)} IQD</p>
                     <p style={{ fontSize: "10pt", color: "#666", marginTop: 6, fontStyle: "italic" }}>
                       {numberToWords(parseFloat(viewPayment.amountIqd), i18n.language, t("Dinar"))}
                     </p>

@@ -61,7 +61,7 @@ export default function ExpiryReportPage() {
     if (!filtered.length) return;
     const dir = isRtl ? "rtl" : "ltr";
     const printStyles = getModernPrintStyles({ direction: dir, accentColor: "#64748b", accentTextColor: "#ffffff" });
-    const fontLink = i18n.language === "ku" ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">' : '<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">';
+    const fontLink = i18n.language === "ku" ? '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">' : '<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">';
 
     const rows = filtered.map((item, i) => {
       const name = getProductNameByLang(item.productName, item.productNameEn || undefined, i18n.language);
@@ -69,12 +69,12 @@ export default function ExpiryReportPage() {
       const statusText = item.status === "expired" ? t("Expired") : item.status === "expiring_soon" ? `${t("Expiring Soon")} (${item.daysLeft})` : `${item.daysLeft} ${t("Days Left")}`;
       return `<tr>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:11pt;font-weight:700;">${i + 1}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-family:monospace;font-size:11pt;font-weight:700;">${item.productCode}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${item.productCode}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:11pt;font-weight:700;">${name}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${item.quantity} ${item.unit}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${item.invoiceNumber}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${item.productionDate ? formatDate(item.productionDate) : "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:11pt;font-weight:700;">${formatDate(item.expiryDate)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${item.quantity} ${item.unit}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${item.invoiceNumber}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${item.productionDate ? formatDate(item.productionDate) : "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:11pt;font-weight:700;">${formatDate(item.expiryDate)}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:11pt;font-weight:700;color:${statusColor};">${statusText}</td>
       </tr>`;
     }).join("");
@@ -89,7 +89,7 @@ export default function ExpiryReportPage() {
         <style>
           ${printStyles}
           @page { size: A4 landscape; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; color: #000; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; color: #000; }
           td, th, span, div, p, h1, h2, h3 { color: inherit; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }

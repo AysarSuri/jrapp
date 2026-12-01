@@ -302,7 +302,7 @@ export default function SuppliersPage() {
     const companyMobile = esc(companyProfile?.mobile1 || "");
     const today = formatDate(new Date());
     const title = t("Suppliers");
-    const reportFont = "Tahoma, 'Segoe UI', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Cairo', 'Tajawal', sans-serif";
+    const reportFont = "'Rubik', sans-serif";
 
     const visibleSuppliers = filtered.filter((s) => !s.hidden);
     const fallbackCur = defaultCurrency.code || "IQD";
@@ -363,12 +363,12 @@ export default function SuppliersPage() {
   <meta charset="utf-8">
   <title>${title} — ${companyName}</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       font-family: ${reportFont};
+      font-weight: 500;
       font-size: 14px;
-      font-weight: 700;
       direction: ${dir};
       color: #0f172a;
       background: #fff;
@@ -518,7 +518,7 @@ export default function SuppliersPage() {
       color: #1e293b;
     }
     tr:nth-child(even) { background: #f8fafc; }
-    .mono { font-family: Tahoma, 'Segoe UI', sans-serif; }
+    .mono { font-family: 'Rubik', sans-serif; }
     .num { font-weight: 700; color: #94a3b8; width: 34px; }
     .code-cell { font-weight: 800; color: #0f766e; letter-spacing: 0.3px; }
     .name-cell {

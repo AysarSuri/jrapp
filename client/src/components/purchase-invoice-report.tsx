@@ -288,7 +288,7 @@ export default function PurchaseInvoiceReport({ invoiceId, open, onOpenChange, c
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : invoice ? (
-          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.cliche && (
               <div className="cliche" style={{ textAlign: "center", marginBottom: 10 }}>
                 <img src={companyProfile.cliche} alt={companyProfile.name || "Company"} style={{ width: "100%", maxHeight: 160, objectFit: "contain", borderRadius: 6 }} />
@@ -404,15 +404,15 @@ export default function PurchaseInvoiceReport({ invoiceId, open, onOpenChange, c
                 {items?.map((item, idx) => (
                   <tr key={item.id} style={{ background: idx % 2 === 0 ? "white" : "#f8fafc" }}>
                     <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", color: "#94a3b8", fontWeight: 700 }}>{idx + 1}</td>
-                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "monospace", fontWeight: 700, color: "#334155" }}>{item.productCode}</td>
+                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700, color: "#334155" }}>{item.productCode}</td>
                     <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: isRtl ? "right" : "left", fontWeight: 700, color: "#1e293b" }}>{resolveProductName(item)}</td>
                     <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontWeight: 700, color: "#334155" }}>{item.quantity}</td>
                     {hasGifts && (
                       <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontWeight: 700, color: "#16a34a" }}>{parseFloat(item.gift || "0") > 0 ? item.gift : "-"}</td>
                     )}
                     <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontWeight: 700, color: "#64748b" }}>{resolveUnitName(item.unit, unitsList)}</td>
-                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "monospace", fontWeight: 800, color: "#334155" }}>{fmtCurrency(item.price)}</td>
-                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "monospace", fontWeight: 900, color: "#2563eb" }}>{fmtCurrency(item.amount)}</td>
+                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 800, color: "#334155" }}>{fmtCurrency(item.price)}</td>
+                    <td style={{ borderBottom: "1px solid #f1f5f9", padding: "6px 8px", textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 900, color: "#2563eb" }}>{fmtCurrency(item.amount)}</td>
                   </tr>
                 ))}
               </tbody>

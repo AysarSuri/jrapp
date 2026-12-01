@@ -210,7 +210,7 @@ export default function SupplierAdjustmentReport({ adjustmentId, open, onOpenCha
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : adjustment ? (
-          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.cliche && (
               <div style={{ textAlign: "center", marginBottom: 10 }}>
                 <img src={companyProfile.cliche} alt={companyProfile.name || "Company"} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -253,7 +253,7 @@ export default function SupplierAdjustmentReport({ adjustmentId, open, onOpenCha
                   <h3 style={{ fontSize: "14pt", marginBottom: 8, borderBottom: "1px solid #eee", paddingBottom: 5, fontWeight: 700, color: fieldColor }}>
                     {t("Amount")} (USD)
                   </h3>
-                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "15px 0", fontSize: "22pt", fontWeight: 800, fontFamily: "monospace", color: typeColor }}>
+                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "15px 0", fontSize: "22pt", fontWeight: 800, fontFamily: "'Rubik', sans-serif", color: typeColor }}>
                     ${fmt(amountUsd)}
                   </div>
                   <p style={{ fontSize: "9pt", color: "#666", fontStyle: "italic", textAlign: "center", margin: "0 0 4px" }}>
@@ -266,7 +266,7 @@ export default function SupplierAdjustmentReport({ adjustmentId, open, onOpenCha
                   <h3 style={{ fontSize: "14pt", marginBottom: 8, borderBottom: "1px solid #eee", paddingBottom: 5, fontWeight: 700, color: fieldColor }}>
                     {t("Amount")} (IQD)
                   </h3>
-                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "15px 0", fontSize: "22pt", fontWeight: 800, fontFamily: "monospace", color: typeColor }}>
+                  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "15px 0", fontSize: "22pt", fontWeight: 800, fontFamily: "'Rubik', sans-serif", color: typeColor }}>
                     {fmt(amountIqd)} IQD
                   </div>
                   <p style={{ fontSize: "9pt", color: "#666", fontStyle: "italic", textAlign: "center", margin: "0 0 4px" }}>
@@ -283,15 +283,15 @@ export default function SupplierAdjustmentReport({ adjustmentId, open, onOpenCha
                   <>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Opening Balance")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>${fmt(openingBalance?.openingBalanceUsd ?? 0)}</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>${fmt(openingBalance?.openingBalanceUsd ?? 0)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", color: isReceived ? "#16a34a" : "#dc2626", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{typeLabel}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>{isReceived ? "+" : "-"}${fmt(amountUsd)}</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>{isReceived ? "+" : "-"}${fmt(amountUsd)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "14pt", color: "#dc2626", fontWeight: 800, borderTop: `2px solid ${fieldColor}`, marginTop: 4, paddingTop: 8, direction: isRtl ? "rtl" : "ltr" }}>
                       <span>{t("Total Balance")}:</span>
-                      <span style={{ fontFamily: "monospace" }}>${fmt(isReceived ? (openingBalance?.openingBalanceUsd ?? 0) + amountUsd : (openingBalance?.openingBalanceUsd ?? 0) - amountUsd)}</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif" }}>${fmt(isReceived ? (openingBalance?.openingBalanceUsd ?? 0) + amountUsd : (openingBalance?.openingBalanceUsd ?? 0) - amountUsd)}</span>
                     </div>
                     {(() => { const bal = isReceived ? (openingBalance?.openingBalanceUsd ?? 0) + amountUsd : (openingBalance?.openingBalanceUsd ?? 0) - amountUsd; return bal !== 0 ? (
                       <div style={{ fontSize: "10pt", fontWeight: 700, color: bal > 0 ? "#dc2626" : "#16a34a", textAlign: isRtl ? "right" : "left", marginTop: 4, direction: isRtl ? "rtl" : "ltr" }}>
@@ -304,15 +304,15 @@ export default function SupplierAdjustmentReport({ adjustmentId, open, onOpenCha
                   <>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Opening Balance")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>{fmt(openingBalance?.openingBalanceIqd ?? 0)} IQD</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>{fmt(openingBalance?.openingBalanceIqd ?? 0)} IQD</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", color: isReceived ? "#16a34a" : "#dc2626", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{typeLabel}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>{isReceived ? "+" : "-"}{fmt(amountIqd)} IQD</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>{isReceived ? "+" : "-"}{fmt(amountIqd)} IQD</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "14pt", color: "#dc2626", fontWeight: 800, borderTop: `2px solid ${fieldColor}`, marginTop: 4, paddingTop: 8, direction: isRtl ? "rtl" : "ltr" }}>
                       <span>{t("Total Balance")}:</span>
-                      <span style={{ fontFamily: "monospace" }}>{fmt(isReceived ? (openingBalance?.openingBalanceIqd ?? 0) + amountIqd : (openingBalance?.openingBalanceIqd ?? 0) - amountIqd)} IQD</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif" }}>{fmt(isReceived ? (openingBalance?.openingBalanceIqd ?? 0) + amountIqd : (openingBalance?.openingBalanceIqd ?? 0) - amountIqd)} IQD</span>
                     </div>
                     {(() => { const bal = isReceived ? (openingBalance?.openingBalanceIqd ?? 0) + amountIqd : (openingBalance?.openingBalanceIqd ?? 0) - amountIqd; return bal !== 0 ? (
                       <div style={{ fontSize: "10pt", fontWeight: 700, color: bal > 0 ? "#dc2626" : "#16a34a", textAlign: isRtl ? "right" : "left", marginTop: 4, direction: isRtl ? "rtl" : "ltr" }}>

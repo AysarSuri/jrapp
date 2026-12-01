@@ -126,7 +126,7 @@ export default function AgentPaymentReport({ payment, open, onOpenChange }: Agen
         <title>${receiptTitle} - ${payment?.agentName || ""}</title>
         <style>
           ${printStyles}
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; }
         </style>
       </head>
       <body>${content.innerHTML}</body>
@@ -205,7 +205,7 @@ export default function AgentPaymentReport({ payment, open, onOpenChange }: Agen
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : (
-          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif", direction: isRtl ? "rtl" : "ltr" }}>
+          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif", direction: isRtl ? "rtl" : "ltr" }}>
             {companyProfile?.cliche && (
               <div style={{ textAlign: "center", marginBottom: 8 }}>
                 <img src={companyProfile.cliche} alt={companyProfile.name || "Company"} style={{ width: "100%", maxHeight: 150, objectFit: "contain", borderRadius: 8 }} />
@@ -261,7 +261,7 @@ export default function AgentPaymentReport({ payment, open, onOpenChange }: Agen
               <div style={{ padding: "12px 14px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0" }}>
                   <span style={{ fontSize: "11pt", fontWeight: 600, color: "#64748b" }}>{t("Amount")}</span>
-                  <span style={{ fontSize: "14pt", fontWeight: 800, color: "#1e293b", fontFamily: "monospace" }}>{fmtCurrency(amount)}</span>
+                  <span style={{ fontSize: "14pt", fontWeight: 800, color: "#1e293b", fontFamily: "'Rubik', sans-serif" }}>{fmtCurrency(amount)}</span>
                 </div>
                 {amount > 0 && (
                   <div style={{ fontSize: "9pt", color: "#94a3b8", fontStyle: "italic", padding: "4px 0 2px" }}>
@@ -278,17 +278,17 @@ export default function AgentPaymentReport({ payment, open, onOpenChange }: Agen
               <div style={{ padding: "12px 14px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid #f1f5f9", direction: isRtl ? "rtl" : "ltr" }}>
                   <span style={{ fontSize: "11pt", fontWeight: 600, color: "#64748b" }}>{t("Opening Balance")}</span>
-                  <span style={{ fontSize: "12pt", fontWeight: 700, fontFamily: "monospace", color: "#1e293b" }}>
+                  <span style={{ fontSize: "12pt", fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: "#1e293b" }}>
                     {balanceLoading ? "..." : fmtCurrency(openingBalance?.openingBalance ?? 0)}
                   </span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid #f1f5f9", direction: isRtl ? "rtl" : "ltr" }}>
                   <span style={{ fontSize: "11pt", fontWeight: 600, color: "#16a34a" }}>{t("Payment")}</span>
-                  <span style={{ fontSize: "12pt", fontWeight: 700, fontFamily: "monospace", color: "#16a34a" }}>{fmtCurrency(amount)}</span>
+                  <span style={{ fontSize: "12pt", fontWeight: 700, fontFamily: "'Rubik', sans-serif", color: "#16a34a" }}>{fmtCurrency(amount)}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0 4px", borderTop: `2px solid ${primaryColor}`, marginTop: 6, direction: isRtl ? "rtl" : "ltr" }}>
                   <span style={{ fontSize: "13pt", fontWeight: 800, color: closingBalance > 0 ? "#dc2626" : "#16a34a" }}>{t("Total Balance")}</span>
-                  <span style={{ fontSize: "16pt", fontWeight: 800, fontFamily: "monospace", color: closingBalance > 0 ? "#dc2626" : "#16a34a" }}>
+                  <span style={{ fontSize: "16pt", fontWeight: 800, fontFamily: "'Rubik', sans-serif", color: closingBalance > 0 ? "#dc2626" : "#16a34a" }}>
                     {balanceLoading ? "..." : fmtCurrency(closingBalance)}
                   </span>
                 </div>

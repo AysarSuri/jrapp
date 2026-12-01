@@ -69,6 +69,7 @@ type ProductFormInput = Omit<FormValues, "minStock" | "openingQty"> & {
 const defaultValues: ProductFormInput = {
   name: "", nameEn: "", barcode: "", category: "", groupName: null,
   bigUnit: "", smallUnit: "", conversionFactor: 1, weight: "0",
+  materialType: "",
   bigUnitPriceUsd: "", bigUnitPriceIqd: "",
   smallUnitPriceUsd: "", smallUnitPriceIqd: "",
   bigUnitBuyPriceUsd: "", bigUnitBuyPriceIqd: "",
@@ -370,6 +371,7 @@ export default function ProductsPage() {
       category: product.category, groupName: product.groupName || null,
       bigUnit: product.bigUnit, smallUnit: product.smallUnit,
       conversionFactor: product.conversionFactor, weight: product.weight,
+      materialType: product.materialType || "",
       bigUnitPriceUsd: product.bigUnitPriceUsd, bigUnitPriceIqd: product.bigUnitPriceIqd,
       smallUnitPriceUsd: product.smallUnitPriceUsd, smallUnitPriceIqd: product.smallUnitPriceIqd,
       bigUnitBuyPriceUsd: product.bigUnitBuyPriceUsd ?? "0", bigUnitBuyPriceIqd: product.bigUnitBuyPriceIqd ?? "0",
@@ -749,10 +751,10 @@ export default function ProductsPage() {
                 </div>
 
                 {/* ══════════════════════════════════════════════════════
-                    ROW 2 — كود | فئة | مجموعة | وزن
+                    ROW 2 — كود | فئة | مجموعة | وزن | نوع المادة
                 ══════════════════════════════════════════════════════ */}
                 <div className="rounded-xl border border-border/60 bg-muted/20 overflow-hidden">
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 px-4 py-1.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 px-4 py-1.5">
 
                     {/* Locked product code */}
                     <div className="space-y-1.5">
@@ -834,6 +836,28 @@ export default function ProductsPage() {
                       <FormItem className="space-y-1">
                         <FormLabel className="font-bold text-sm">{t("Weight (KG)")}</FormLabel>
                         <FormControl><Input type="number" step="0.01" placeholder="0.00" className="h-10 text-sm" {...field} data-testid="input-weight" /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+
+                    {/* Material type — empty by default, only "خام" */}
+                    <FormField control={form.control} name="materialType" render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="font-bold text-sm">{t("Material Type")}</FormLabel>
+                        <Select
+                          value={field.value ? field.value : "__empty__"}
+                          onValueChange={(v) => field.onChange(v === "__empty__" ? "" : v)}
+                        >
+                          <FormControl>
+                            <SelectTrigger className="h-10 rounded-xl border-border/60 text-sm font-medium" data-testid="select-material-type">
+                              <SelectValue placeholder={t("Select material type")} />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="__empty__">{t("—")}</SelectItem>
+                            <SelectItem value="خام">{t("Raw")}</SelectItem>
+                          </SelectContent>
+                        </Select>
                         <FormMessage />
                       </FormItem>
                     )} />

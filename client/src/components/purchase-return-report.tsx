@@ -277,7 +277,7 @@ export default function PurchaseReturnReport({ returnId, open, onOpenChange, cur
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : returnData ? (
-          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.cliche && (
               <div style={{ textAlign: "center", marginBottom: 10 }}>
                 <img src={companyProfile.cliche} alt={companyProfile.name || "Company"} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -338,13 +338,13 @@ export default function PurchaseReturnReport({ returnId, open, onOpenChange, cur
                 {items?.map((item, idx) => (
                   <tr key={item.id} style={{ background: idx % 2 === 0 ? "white" : "#f9f9f9" }}>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700 }}>{idx + 1}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700 }}>{item.productCode}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700 }}>{item.productCode}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: isRtl ? "right" : "left", fontWeight: 700 }}>{resolveProductName(item)}</td>
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700 }}>{item.quantity}</td>
                     {hasGifts && <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700 }}>{parseFloat(item.gift || "0") > 0 ? item.gift : "-"}</td>}
                     <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontWeight: 700 }}>{resolveUnitName(item.unit, unitsList)}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700 }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
-                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "monospace", fontWeight: 700 }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700 }}>{currencyPrefix}{fmt(item.price)}{currencySuffix}</td>
+                    <td style={{ border: "1px solid #ddd", padding: 4, textAlign: "center", fontFamily: "'Rubik', sans-serif", fontWeight: 700 }}>{currencyPrefix}{fmt(item.amount)}{currencySuffix}</td>
                   </tr>
                 ))}
               </tbody>

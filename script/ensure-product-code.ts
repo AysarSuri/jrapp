@@ -13,6 +13,10 @@ async function main() {
       ADD COLUMN IF NOT EXISTS dinar_per_dollar numeric NOT NULL DEFAULT 0;
     `);
     await pool.query(`
+      ALTER TABLE products
+      ADD COLUMN IF NOT EXISTS material_type text NOT NULL DEFAULT '';
+    `);
+    await pool.query(`
       CREATE UNIQUE INDEX IF NOT EXISTS products_code_unique
       ON products (code)
       WHERE code IS NOT NULL;

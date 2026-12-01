@@ -313,13 +313,13 @@ export default function AgentPaymentUsdPage() {
       const amt = parseFloat(p.amount || "0");
       return `
       <tr>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${i + 1}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-weight:700;font-size:9pt;">${p.paymentNumber || "-"}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:monospace;font-size:9pt;">${formatDate(p.date)}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${i + 1}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-weight:700;font-size:9pt;">${p.paymentNumber || "-"}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:'Rubik',sans-serif;font-size:9pt;">${formatDate(p.date)}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-size:9pt;">${p.time || "-"}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:9pt;">${p.agentName}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:9pt;">${p.paymentSourceName}</td>
-        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${isRtl ? "left" : "right"};font-family:monospace;font-weight:700;color:#1e40af;font-size:9pt;">$${amt.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;text-align:${isRtl ? "left" : "right"};font-family:'Rubik',sans-serif;font-weight:700;color:#1e40af;font-size:9pt;">$${amt.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</td>
         <td style="padding:5px 8px;border-bottom:1px solid #e2e8f0;font-size:8pt;color:#64748b;max-width:180px;">${p.note || "-"}</td>
       </tr>`;
     }).join("");
@@ -334,7 +334,7 @@ export default function AgentPaymentUsdPage() {
         <style>
           ${printStyles}
           @page { size: A4 landscape; margin: 10mm; }
-          body { font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+          body { font-family: 'Rubik', sans-serif; font-weight: 500; padding: 20px; }
           @media print { body { padding: 0; } }
           table { page-break-inside: auto; }
           tr { page-break-inside: avoid; }
@@ -372,7 +372,7 @@ export default function AgentPaymentUsdPage() {
           <tfoot>
             <tr style="background:#f1f5f9;font-weight:800;">
               <td colspan="6" style="padding:8px;font-size:10pt;text-align:${isRtl ? "right" : "left"};">${t("Total")}</td>
-              <td style="padding:8px;font-size:10pt;font-family:monospace;color:#1e40af;text-align:${isRtl ? "left" : "right"};">$${totalAmount.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</td>
+              <td style="padding:8px;font-size:10pt;font-family:'Rubik',sans-serif;color:#1e40af;text-align:${isRtl ? "left" : "right"};">$${totalAmount.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</td>
               <td></td>
             </tr>
           </tfoot>

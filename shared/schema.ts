@@ -122,6 +122,7 @@ export const products = pgTable("products", {
   dinarPerDollar: numeric("dinar_per_dollar").notNull().default("0"), // IQD per 1 USD at product entry
   openingQty: integer("opening_qty").notNull().default(0), // opening stock quantity in big units
   weight: numeric("weight").notNull().default("0"), // weight per big unit in KG
+  materialType: text("material_type").notNull().default(""), // "" | "خام"
   bigUnit: text("big_unit").notNull(), // e.g. Box
   smallUnit: text("small_unit").notNull(), // e.g. Piece
   conversionFactor: integer("conversion_factor").notNull(), // e.g. 24

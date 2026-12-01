@@ -196,7 +196,7 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
   const renderRow = (label: string, value: string, bold?: boolean, color?: string) => (
     <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px dotted #ddd", padding: "6px 0", fontSize: "12pt" }}>
       <span style={{ fontWeight: 700, color: "#555" }}>{label}:</span>
-      <span style={{ fontWeight: 700, color: color || "inherit", fontFamily: "monospace" }}>{value}</span>
+      <span style={{ fontWeight: 700, color: color || "inherit", fontFamily: "'Rubik', sans-serif" }}>{value}</span>
     </div>
   );
 
@@ -224,7 +224,7 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
           </div>
         ) : payment ? (
-          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif" }}>
+          <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif" }}>
             {companyProfile?.cliche && (
               <div style={{ textAlign: "center", marginBottom: 10 }}>
                 <img src={companyProfile.cliche} alt={companyProfile.name || "Company"} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -269,7 +269,7 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
                   {commUsd > 0 && (
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0 2px", fontSize: "14pt", fontWeight: 700, borderTop: "2px solid #333", marginTop: 5 }}>
                       <span>{t("Net Amount")}:</span>
-                      <span style={{ fontFamily: "monospace", color: "#16a34a" }}>${fmt(netUsd)}</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif", color: "#16a34a" }}>${fmt(netUsd)}</span>
                     </div>
                   )}
                 </div>
@@ -287,7 +287,7 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
                   {commIqd > 0 && (
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0 2px", fontSize: "14pt", fontWeight: 700, borderTop: "2px solid #333", marginTop: 5 }}>
                       <span>{t("Net Amount")}:</span>
-                      <span style={{ fontFamily: "monospace", color: "#16a34a" }}>{fmt(netIqd)} IQD</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif", color: "#16a34a" }}>{fmt(netIqd)} IQD</span>
                     </div>
                   )}
                 </div>
@@ -301,15 +301,15 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
                   <>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Opening Balance")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>${fmt(openingBalance?.openingBalanceUsd ?? 0)}</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>${fmt(openingBalance?.openingBalanceUsd ?? 0)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", color: "#16a34a", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Payment")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>-${fmt(amountUsd)}</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>-${fmt(amountUsd)}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "14pt", color: "#dc2626", fontWeight: 800, borderTop: `2px solid ${fieldColor}`, marginTop: 4, paddingTop: 8, direction: isRtl ? "rtl" : "ltr" }}>
                       <span>{t("Total Balance")}:</span>
-                      <span style={{ fontFamily: "monospace" }}>${fmt((openingBalance?.openingBalanceUsd ?? 0) - amountUsd)}</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif" }}>${fmt((openingBalance?.openingBalanceUsd ?? 0) - amountUsd)}</span>
                     </div>
                     {((openingBalance?.openingBalanceUsd ?? 0) - amountUsd) !== 0 && (
                       <div style={{ fontSize: "10pt", fontWeight: 700, color: ((openingBalance?.openingBalanceUsd ?? 0) - amountUsd) > 0 ? "#dc2626" : "#16a34a", textAlign: isRtl ? "right" : "left", marginTop: 4, direction: isRtl ? "rtl" : "ltr" }}>
@@ -322,15 +322,15 @@ export default function SupplierPaymentReport({ paymentId, open, onOpenChange, c
                   <>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Opening Balance")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>{fmt(openingBalance?.openingBalanceIqd ?? 0)} IQD</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>{fmt(openingBalance?.openingBalanceIqd ?? 0)} IQD</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "12pt", color: "#16a34a", direction: isRtl ? "rtl" : "ltr" }}>
                       <span style={{ fontWeight: 700 }}>{t("Payment")}:</span>
-                      <span style={{ fontWeight: 700, fontFamily: "monospace" }}>-{fmt(amountIqd)} IQD</span>
+                      <span style={{ fontWeight: 700, fontFamily: "'Rubik', sans-serif" }}>-{fmt(amountIqd)} IQD</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: "14pt", color: "#dc2626", fontWeight: 800, borderTop: `2px solid ${fieldColor}`, marginTop: 4, paddingTop: 8, direction: isRtl ? "rtl" : "ltr" }}>
                       <span>{t("Total Balance")}:</span>
-                      <span style={{ fontFamily: "monospace" }}>{fmt((openingBalance?.openingBalanceIqd ?? 0) - amountIqd)} IQD</span>
+                      <span style={{ fontFamily: "'Rubik', sans-serif" }}>{fmt((openingBalance?.openingBalanceIqd ?? 0) - amountIqd)} IQD</span>
                     </div>
                     {((openingBalance?.openingBalanceIqd ?? 0) - amountIqd) !== 0 && (
                       <div style={{ fontSize: "10pt", fontWeight: 700, color: ((openingBalance?.openingBalanceIqd ?? 0) - amountIqd) > 0 ? "#dc2626" : "#16a34a", textAlign: isRtl ? "right" : "left", marginTop: 4, direction: isRtl ? "rtl" : "ltr" }}>

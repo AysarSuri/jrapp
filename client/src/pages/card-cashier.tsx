@@ -74,7 +74,7 @@ function buildCardDetailHtml(opts: {
 ${REPORT_FONT_FACE_CSS}
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4 landscape;margin:0.2cm}
-body{font-family:'ReportFont',Vazirmatn,Tahoma,sans-serif;font-size:11px;padding:8px 10px;direction:rtl;background:#fff;color:#1e293b}
+body{font-family:'ReportFont','Rubik',sans-serif;font-weight:500;font-size:11px;padding:8px 10px;direction:rtl;background:#fff;color:#1e293b}
 .hdr{background:linear-gradient(135deg,${accent} 0%,${accent}dd 100%);color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .hdr-title{font-size:17px;font-weight:900}
 .hdr-sub{font-size:10px;opacity:.8;margin-top:2px}
@@ -183,7 +183,7 @@ function buildCardSummaryHtml(opts: {
 ${REPORT_FONT_FACE_CSS}
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0.2cm}
-body{font-family:'ReportFont',Vazirmatn,Tahoma,sans-serif;font-size:12px;direction:rtl;background:#fff;color:#1e293b}
+body{font-family:'ReportFont','Rubik',sans-serif;font-weight:500;font-size:12px;direction:rtl;background:#fff;color:#1e293b}
 </style></head><body>
 
 <div style="background:linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%);color:#fff;border-radius:10px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">

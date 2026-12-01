@@ -107,7 +107,7 @@ function buildShiftReportHtml(
 <style>
 @page{size:80mm auto;margin:3mm 2mm}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#000;background:#fff;width:76mm;direction:rtl}
+body{font-family:'Rubik',sans-serif;font-weight:500;font-size:13px;color:#000;background:#fff;width:76mm;direction:rtl}
 .header{text-align:center;padding:4px 0 2px}
 .logo{max-width:50mm;max-height:26mm;object-fit:contain;display:block;margin:0 auto 4px}
 .store-name{font-size:18px;font-weight:900;letter-spacing:.5px;margin-bottom:2px}
@@ -207,7 +207,7 @@ function buildShiftReportA4Html(
 <style>
 @page{size:A4;margin:0.2cm}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;background:#fff;direction:rtl}
+body{font-family:'Rubik',sans-serif;font-weight:500;color:#0f172a;background:#fff;direction:rtl}
 .page{width:210mm;min-height:297mm;padding:18mm 16mm;margin:0 auto;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:3px solid #0f766e;padding-bottom:16px}
 .brand{display:flex;align-items:center;gap:14px}

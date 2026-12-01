@@ -578,7 +578,7 @@ export default function ClearanceStatementIqdPage() {
             <DialogDescription>{viewEntry?.description}</DialogDescription>
           </DialogHeader>
           {viewEntry && (
-            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Tajawal','Segoe UI',sans-serif", padding: 15 }}>
+            <div ref={printRef} style={{ width: 794, minWidth: 794, fontFamily: "'Rubik', sans-serif", padding: 15 }}>
               {companyProfile?.cliche && (
                 <div style={{ textAlign: "center", marginBottom: 10 }}>
                   <img src={companyProfile.cliche} alt={companyProfile?.name || ""} style={{ width: "100%", height: 170, objectFit: "contain" }} />
@@ -620,7 +620,7 @@ export default function ClearanceStatementIqdPage() {
                 {(viewEntry.debitIqd > 0 || viewEntry.creditIqd > 0) && (
                   <div style={{ border: `2px solid ${viewEntry.type === "receipt" ? "#ea580c" : "#dc2626"}`, borderRadius: 6, padding: 15, textAlign: "center" }}>
                     <p style={{ fontSize: "11pt", color: "#555", marginBottom: 5 }}>{t("IQD Amount")}</p>
-                    <p style={{ fontSize: "22pt", fontWeight: 700, color: viewEntry.type === "receipt" ? "#ea580c" : "#dc2626", fontFamily: "monospace" }}>
+                    <p style={{ fontSize: "22pt", fontWeight: 700, color: viewEntry.type === "receipt" ? "#ea580c" : "#dc2626", fontFamily: "'Rubik', sans-serif" }}>
                       {fmtNum(viewEntry.debitIqd > 0 ? viewEntry.debitIqd : viewEntry.creditIqd)} IQD
                     </p>
                     <p style={{ fontSize: "10pt", color: "#666", marginTop: 6, fontStyle: "italic" }}>

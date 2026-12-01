@@ -1,7 +1,7 @@
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
 
-const FONT_FAMILY = "'Tajawal','Segoe UI',sans-serif";
+const FONT_FAMILY = "'Rubik', sans-serif";
 
 const A4_WIDTH_PX = 794;
 
@@ -11,10 +11,10 @@ async function ensureFontsLoaded(): Promise<void> {
   }
   const testChars = "پچڤگڵڕێۆژ فاتورة مبيعات فرۆشتن لیستی حسابی دۆلار";
   const fontFaces = [
-    '400 16px "Tajawal"',
-    '700 16px "Tajawal"',
-    '400 16px "Tajawal"',
-    '700 16px "Tajawal"',
+    '500 16px "Rubik"',
+    '700 16px "Rubik"',
+    '500 16px "Rubik"',
+    '700 16px "Rubik"',
   ];
   try {
     await Promise.all(fontFaces.map(f => document.fonts.load(f, testChars).catch(() => {})));
