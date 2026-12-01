@@ -1092,6 +1092,15 @@ export async function registerRoutes(
     res.json(data);
   });
 
+  app.get("/api/products/next-code", requireAuth, async (_req, res) => {
+    try {
+      const code = await storage.getNextProductCode();
+      res.json({ code });
+    } catch {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   app.post(api.products.create.path, requireAuth, async (req, res) => {
     try {
       const input = api.products.create.input.parse(req.body);

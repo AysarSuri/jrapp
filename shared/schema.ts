@@ -100,6 +100,7 @@ export const users = pgTable("users", {
 
 export const products = pgTable("products", {
   id: serial("id").primaryKey(),
+  code: text("code").unique(),
   barcode: text("barcode").notNull().unique(),
   name: text("name").notNull().unique(),
   nameEn: text("name_en").notNull().default(""),
@@ -520,7 +521,7 @@ export type TransferOffice = typeof transferOffices.$inferSelect;
 export type CustomsClearance = typeof customsClearances.$inferSelect;
 
 export const insertUserSchema = createInsertSchema(users);
-export const insertProductSchema = createInsertSchema(products).omit({ id: true });
+export const insertProductSchema = createInsertSchema(products).omit({ id: true, code: true });
 export const insertClientSchema = createInsertSchema(clients).omit({ id: true, code: true });
 export const insertAccountSchema = createInsertSchema(accounts).omit({ id: true });
 export const insertInvoiceSchema = createInsertSchema(invoices).omit({ id: true });

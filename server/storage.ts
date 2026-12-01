@@ -123,6 +123,7 @@ export interface IStorage {
   deleteUser(id: string): Promise<void>;
   
   getProducts(): Promise<Product[]>;
+  getNextProductCode(): Promise<string>;
   findProductDuplicates(input: { barcode?: string; name?: string; nameEn?: string }, excludeId?: number): Promise<{ field: "barcode" | "name" | "nameEn"; value: string }[]>;
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: number, product: Partial<InsertProduct>): Promise<Product>;
@@ -468,6 +469,16 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(products);
   }
 
+  async getNextProductCode(): Promise<string> {
+    const rows = await db.select({ code: products.code, id: products.id }).from(products);
+    let max = 0;
+    for (const row of rows) {
+      const fromCode = parseInt(String(row.code ?? ""), 10);
+      if (Number.isFinite(fromCode) && fromCode > max) max = fromCode;
+    }
+    return String(max + 1);
+  }
+
   async findProductDuplicates(
     input: { barcode?: string; name?: string; nameEn?: string },
     excludeId?: number,
@@ -504,12 +515,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createProduct(product: InsertProduct): Promise<Product> {
-    const [created] = await db.insert(products).values(product).returning();
+    const payload: InsertProduct & { code?: string } = { ...product };
+    if (!payload.code || !String(payload.code).trim()) {
+      payload.code = await this.getNextProductCode();
+    }
+    const [created] = await db.insert(products).values(payload).returning();
     return created;
   }
 
   async updateProduct(id: number, product: Partial<InsertProduct>): Promise<Product> {
-    const [updated] = await db.update(products).set(product).where(eq(products.id, id)).returning();
+    const { code: _ignored, ...safe } = product as Partial<InsertProduct> & { code?: string };
+    const [updated] = await db.update(products).set(safe).where(eq(products.id, id)).returning();
     return updated;
   }
 

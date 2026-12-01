@@ -23,7 +23,7 @@ import { Switch } from "@/components/ui/switch";
 import {
   Plus, Loader2, Pencil, Trash2, Upload, ImageIcon, ArrowLeft, RotateCcw,
   ChevronLeft, ChevronRight, Filter, X, EyeOff, Star, Shuffle, Search,
-  Package, Scale, Tag, Layers, BadgeCheck, FolderTree, Boxes, Ruler, ShieldAlert, ScanBarcode, Type
+  Package, Scale, Tag, Layers, BadgeCheck, FolderTree, Boxes, Ruler, ShieldAlert, ScanBarcode, Type, Lock, Hash
 } from "lucide-react";
 import { IconProduct } from "@/components/erp-icons";
 import { Link } from "wouter";
@@ -212,6 +212,7 @@ export default function ProductsPage() {
   const [formOpen, setFormOpen]           = useState(false);
   const [dupDialogOpen, setDupDialogOpen] = useState(false);
   const [dupConflicts, setDupConflicts]   = useState<DupConflict[]>([]);
+  const [previewCode, setPreviewCode]     = useState("1");
 
   const { data: usdToIqdSetting } = useQuery<{ key: string; value: string | null }>({
     queryKey: ["/api/system-settings", "usd_to_iqd_rate"],
@@ -256,16 +257,35 @@ export default function ProductsPage() {
     setAutoCostFx(true);
   };
 
+  const fetchNextProductCode = async () => {
+    try {
+      const res = await fetch("/api/products/next-code");
+      if (!res.ok) throw new Error("next-code failed");
+      const data = await res.json();
+      const code = String(data?.code ?? "").trim();
+      setPreviewCode(code || "1");
+    } catch {
+      const maxFromList = (productsList || []).reduce((max, p) => {
+        const n = parseInt(String((p as any).code ?? ""), 10);
+        return Number.isFinite(n) && n > max ? n : max;
+      }, 0);
+      setPreviewCode(String(maxFromList + 1));
+    }
+  };
+
   const openAddForm = () => {
     setEditingProduct(null);
     form.reset(buildDefaultFormValues());
     resetFxToggles();
+    setPreviewCode("1");
     setFormOpen(true);
+    void fetchNextProductCode();
   };
   const cancelEdit = () => {
     setEditingProduct(null);
     form.reset(buildDefaultFormValues());
     resetFxToggles();
+    setPreviewCode("1");
     setFormOpen(false);
   };
 
@@ -342,6 +362,7 @@ export default function ProductsPage() {
   const startEdit = (product: Product) => {
     setEditingProduct(product);
     resetFxToggles();
+    setPreviewCode(String((product as any).code || product.id || ""));
     setFormOpen(true);
     const savedRate = parseFloat(String((product as any).dinarPerDollar ?? "0"));
     form.reset({
@@ -728,10 +749,28 @@ export default function ProductsPage() {
                 </div>
 
                 {/* ══════════════════════════════════════════════════════
-                    ROW 2 — فئة | مجموعة | وزن
+                    ROW 2 — كود | فئة | مجموعة | وزن
                 ══════════════════════════════════════════════════════ */}
                 <div className="rounded-xl border border-border/60 bg-muted/20 overflow-hidden">
-                  <div className="grid grid-cols-3 gap-4 px-4 py-1.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 px-4 py-1.5">
+
+                    {/* Locked product code */}
+                    <div className="space-y-1.5">
+                      <FormLabel className="font-bold text-sm flex items-center gap-1.5">
+                        <Hash className="h-3.5 w-3.5 text-teal-600" />
+                        {t("Product Code")}
+                      </FormLabel>
+                      <div className="relative">
+                        <Input
+                          value={previewCode}
+                          readOnly
+                          disabled
+                          data-testid="input-product-code"
+                          className="h-10 rounded-xl border-border/70 bg-muted/60 text-sm font-black font-mono tracking-wide pe-9"
+                        />
+                        <Lock className="absolute end-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                      </div>
+                    </div>
 
                     {/* Category */}
                     <FormField control={form.control} name="category" render={({ field }) => (
