@@ -44,6 +44,7 @@ import {
   formatAmountInput,
   getCurrencyMeta,
 } from "@/hooks/use-default-currency";
+import { PageNavActions } from "@/components/page-nav-actions";
 
 const supplierSchema = insertClientSchema.extend({
   type: z.literal("supplier").default("supplier"),
@@ -649,12 +650,14 @@ export default function SuppliersPage() {
 
   return (
     <div className="suppliers-rubik-page space-y-5 p-1">
-      <Link href="/supplier-management" data-testid="link-back-supplier-management">
-        <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground h-10 text-base">
-          <ArrowLeft className="h-5 w-5" />
-          {t("Supplier Management")}
-        </Button>
-      </Link>
+      <PageNavActions>
+        <Link href="/supplier-management" data-testid="link-back-supplier-management">
+          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground h-10 text-base">
+            <ArrowLeft className="h-5 w-5" />
+            {t("Supplier Management")}
+          </Button>
+        </Link>
+      </PageNavActions>
 
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 p-6 text-white shadow-xl">
         <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "radial-gradient(circle at 80% 20%, white 1px, transparent 1px)", backgroundSize: "22px 22px" }} />

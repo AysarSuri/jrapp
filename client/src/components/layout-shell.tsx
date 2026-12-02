@@ -613,8 +613,9 @@ export function LayoutShell({ children }: LayoutShellProps) {
         </div>
       </header>
       ) : (
-      <div className="sticky top-0 z-30 flex items-center px-4 pt-3 pb-1">
+      <div className="sticky top-0 z-30 flex items-center gap-3 px-4 pt-3 pb-1 bg-background/85 backdrop-blur-sm">
         <ExitToHomeButton />
+        <div id="jr-page-nav-actions" className="flex items-center gap-2 min-w-0" />
       </div>
       )}
 
